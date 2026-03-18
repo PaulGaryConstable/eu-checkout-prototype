@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>HX Checkout — All Screens v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f0f1a;font-family:'Nunito',Arial,sans-serif;display:flex;flex-direction:column;align-items:center;padding:28px 24px;gap:0;min-height:100vh}
+/* prototype nav */
+.proto-ctrl{display:flex;align-items:center;gap:10px;margin-bottom:16px;width:304px}
+.market-btn{padding:6px 14px;border:2px solid rgba(255,255,255,.15);border-radius:20px;background:transparent;color:#9399b2;font-size:13px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;transition:all .15s;line-height:1.4}
+.market-btn.active{border-color:#fce400;color:#fce400}
+.back-btn{background:none;border:none;color:#cdd6f4;font-size:22px;cursor:pointer;padding:2px 6px;line-height:1;opacity:.6;transition:opacity .15s;flex-shrink:0}
+.back-btn:hover{opacity:1}
+.step-lbl{color:#585b70;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-left:auto;white-space:nowrap}
+.col-lbl{display:none}
+:root{
+  --pur:#542e91;--pur-lt:#ede6f7;
+  --yellow:#fce400;
+  --black:#232323;--grey:#737373;--grey-2:#c2c2c5;--grey-3:#ededee;
+  --white:#fff;--surface:#fafafa;
+  --link:#2a77b6;
+  --r:8px;--rsm:6px;
+}
+
+/* phone */
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.col-lbl{color:#6c7086;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.phone{width:304px;border-radius:38px;border:7px solid #1c1c1e;overflow:hidden;box-shadow:0 20px 56px rgba(0,0,0,.65)}
+.screen{height:620px;overflow-y:auto;overflow-x:hidden;background:#fff;display:flex;flex-direction:column;scroll-behavior:smooth}
+.screen::-webkit-scrollbar{display:none}
+.scroll-body{flex:1}
+
+/* status bar */
+.sb{background:var(--pur);display:flex;justify-content:space-between;align-items:center;padding:5px 14px 3px;color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.sb-r{display:flex;gap:4px;align-items:center}
+
+/* nav */
+.nav{background:var(--pur);padding:7px 13px 9px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.logo{font-family:'Nunito',sans-serif;font-style:italic;font-weight:800;font-size:19px;line-height:1;letter-spacing:-.4px}
+.logo .h{color:var(--yellow)}.logo .e{color:#fff}
+.nav-r{display:flex;gap:8px;align-items:center}
+.nav-ic{display:flex;flex-direction:column;align-items:center;gap:1px;color:#fff;font-size:8px;cursor:pointer}
+.nav-ic svg{width:19px;height:19px}
+.avatar{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff}
+.ybar{height:4px;background:var(--yellow);flex-shrink:0}
+
+/* product card */
+.pcard{background:#fff;padding:11px 13px;border-bottom:1px solid var(--grey-3);flex-shrink:0}
+.prow{display:flex;gap:9px;align-items:flex-start}
+.thumb{width:60px;height:60px;border-radius:var(--rsm);overflow:hidden;flex-shrink:0;display:flex;flex-direction:column}
+.tb{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:3px}
+.tb-txt{font-family:'Nunito',sans-serif;font-weight:800;font-size:7px;color:#fff;text-align:center;line-height:1.3}
+.tbar{background:var(--yellow);text-align:center;font-size:5px;font-weight:700;color:#333;padding:2px 0;text-transform:uppercase;letter-spacing:.3px}
+.pinfo{flex:1;min-width:0}
+.pname{font-size:13px;font-weight:700;color:var(--black);line-height:1.3}
+.pprice{font-size:14px;font-weight:700;color:var(--black);white-space:nowrap}
+.pdates{font-size:11px;color:#444;margin-top:3px;line-height:1.65}
+.pdates strong{font-weight:500}
+.edit-link{text-align:right;margin-top:5px;font-size:12px;color:var(--pur);cursor:pointer;text-decoration:underline}
+
+/* forms */
+.fbody{padding:12px 13px 4px}
+.fg{margin-bottom:10px}
+.fl{display:block;font-size:11px;color:var(--grey);margin-bottom:2px}
+.fi{border:1px solid var(--grey-2);border-radius:var(--r);padding:9px 11px;font-size:14px;color:var(--black);width:100%;font-family:'Roboto',sans-serif;background:#fff;outline:none}
+.fi:focus{border-color:var(--pur)}
+.fi::placeholder{color:#bbb}
+.fi.optional{border-style:dashed}
+.req-mark{color:var(--pur);font-size:11px}
+.opt-lbl{font-size:10px;color:#aaa;margin-left:4px}
+.email-row{display:flex;align-items:center;gap:5px;margin-bottom:2px}
+.email-txt{font-size:13px;color:var(--black);flex:1;word-break:break-all}
+.pencil{font-size:13px;color:var(--link);cursor:pointer;flex-shrink:0}
+.info-row{display:flex;gap:5px;align-items:flex-start;margin:5px 0 10px;font-size:12px;color:var(--grey);font-style:italic;line-height:1.4}
+.info-ic{width:15px;height:15px;background:var(--link);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;font-style:normal;margin-top:1px}
+
+/* payment icons — fill full button, AA 44px min touch target */
+.pay-lbl{font-size:11px;color:var(--grey);margin-bottom:6px;display:block;font-family:'Nunito',sans-serif}
+.pay-row{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.pay-row .pay-btn{flex-grow:1;flex-basis:calc(25% - 5px)}
+.pay-row-7 .pay-btn{flex-basis:calc(25% - 5px);flex-grow:0;flex-shrink:0}
+.pay-btn{border:1.5px solid var(--grey-2);border-radius:var(--r);flex:1;height:52px;min-width:44px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:6px 4px;transition:all .15s;overflow:hidden}
+.pay-btn:hover{border-color:#999}
+.pay-btn svg{pointer-events:none;display:block;max-width:100%;max-height:100%}
+
+/* selection states */
+.sel-card{border-color:var(--pur)!important;background:var(--pur-lt)!important}
+.sel-apple{border-color:#000!important;background:#000!important}
+.sel-paypal{border-color:#009cde!important;background:#f0f8ff!important}
+.sel-paylater{border-color:var(--pur)!important;background:var(--pur-lt)!important}
+.sel-ideal{border-color:#cc0077!important;background:#fff6fb!important}
+.sel-bancontact{border-color:#005498!important;background:#f0f4ff!important}
+.sel-wero{border-color:#333!important;background:#f9f9f9!important}
+.sel-sepa{border-color:#005a9e!important;background:#eef4ff!important}
+
+/* card panel */
+.card-panel{border:1.5px solid var(--pur);border-radius:var(--r);padding:10px;background:#fff;margin-bottom:8px}
+.cn-inp{border:1px solid var(--grey-2);border-radius:var(--r);padding:9px 11px;font-size:13px;color:#bbb;width:100%;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;background:#fff}
+.cn-inp input{border:none;outline:none;flex:1;font-size:13px;font-family:'Roboto',sans-serif;color:#232323;background:transparent}
+.cn-inp input::placeholder{color:#bbb}
+.cn-inp:focus-within{border-color:#542e91}
+.cr{display:flex;gap:7px;margin-bottom:7px}
+.mini{flex:1;min-width:0;width:0;border:1px solid var(--grey-2);border-radius:var(--rsm);padding:9px;font-size:12px;color:#232323;text-align:center;outline:none;font-family:'Roboto',sans-serif;background:#fff}
+.mini::placeholder{color:#bbb}
+.mini:focus{border-color:#542e91}
+.acc-row{display:flex;align-items:center;gap:4px}
+.acc-lbl{font-size:10px;color:var(--grey)}
+.cchip{border:1px solid var(--grey-2);border-radius:3px;padding:1px 5px;font-size:9px;font-weight:700}
+.visa{color:#1a1f71}.mc{color:#eb001b}.amex{color:#006fcf}
+
+/* method notices */
+.method-notice{border-radius:var(--r);padding:9px 11px;margin-bottom:8px;font-size:12px;text-align:center;line-height:1.5}
+
+/* sticky CTA */
+.sticky{position:sticky;bottom:0;background:#fff;padding:8px 13px 10px;border-top:1px solid var(--grey-3);flex-shrink:0}
+.cta{width:100%;border:none;border-radius:var(--r);padding:13px 14px;font-family:'Roboto',sans-serif;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .2s}
+.cta-pur{background:var(--pur);color:#fff}
+.cta-apple{background:#000;color:#fff}
+.cta-paypal{background:#ffc439;color:#003087}
+.cta-ideal{background:#cc0077;color:#fff}
+.cta-bancontact{background:#005498;color:#fff}
+.cta-wero{background:#1d1d1b;color:#fff}
+.trust{text-align:center;font-size:10px;color:#bbb;margin-top:5px}
+
+/* add-ons — tighter */
+.addons{padding:0 13px 12px}
+.ao-div{height:1px;background:var(--grey-3);margin-bottom:8px}
+.ao-bundle{font-size:11px;font-weight:500;color:var(--pur);text-decoration:underline;margin-bottom:8px;display:block;cursor:pointer}
+.ao-item{margin-bottom:9px}
+.ao-title{font-size:12px;font-weight:700;color:var(--pur);margin-bottom:1px}
+.ao-desc{font-size:11px;color:#555;line-height:1.4;margin-bottom:3px}
+.ao-check{display:flex;gap:6px;align-items:center}
+.ao-check input{width:13px;height:13px;accent-color:var(--pur);flex-shrink:0;cursor:pointer}
+.ao-check label{font-size:12px;color:var(--black);cursor:pointer}
+
+/* add to basket extras */
+.field-hd{font-size:14px;font-weight:700;color:var(--black);margin:12px 0 5px}
+.plate-inp{width:100%;background:var(--yellow);border:2px solid #333;border-radius:var(--rsm);padding:9px 11px;font-family:'Roboto',sans-serif;font-size:16px;font-weight:700;color:var(--black);letter-spacing:2px;text-align:center;text-transform:uppercase;outline:none}
+.plate-inp::placeholder{letter-spacing:1px;font-weight:400;color:#888}
+.skip-link{font-size:11px;color:var(--link);cursor:pointer;margin:3px 0 10px;display:block}
+.flight-row{border:1px solid var(--grey-2);border-radius:var(--r);padding:9px 11px;font-size:12px;color:#bbb;display:flex;justify-content:space-between;align-items:center;background:#fff;margin-bottom:2px}
+.flight-ct{font-size:11px;color:var(--link);white-space:nowrap;display:flex;align-items:center;gap:2px}
+.ph-row{display:flex;gap:6px}
+.flag-sel{border:1px solid var(--grey-2);border-radius:var(--rsm);padding:8px 9px;background:#fff;font-size:12px;min-width:68px;cursor:pointer;color:#444;outline:none;appearance:none;-webkit-appearance:none;font-family:'Roboto',sans-serif}
+.flag-sel:focus{border-color:var(--pur)}
+.phone-fi{border:1px solid var(--grey-2);border-radius:var(--rsm);padding:8px 11px;font-size:13px;color:#bbb;flex:1;background:#fff}
+.pc-row{display:flex;gap:6px}
+.pc-fi{border:1px solid var(--grey-2);border-radius:var(--rsm);padding:8px 11px;font-size:13px;flex:1;background:#fff;color:#bbb}
+.pc-btn{background:var(--pur);color:#fff;border:none;border-radius:var(--rsm);padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.trav-row{display:flex;gap:7px;align-items:center;margin-bottom:5px;flex-wrap:wrap}
+.age-fi{border:1px solid var(--grey-2);border-radius:var(--rsm);padding:7px 9px;font-size:13px;width:54px;text-align:center;color:#bbb;background:#fff}
+.add-trav{font-size:12px;color:var(--link);cursor:pointer;text-decoration:underline;white-space:nowrap}
+.cont-btn{width:100%;background:var(--pur);color:#fff;border:none;border-radius:var(--r);padding:13px 14px;font-family:'Roboto',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-top:14px;display:flex;align-items:center;justify-content:center}
+.comms{font-size:11px;color:var(--grey);margin-top:8px;line-height:1.5}
+.comms a{color:var(--link)}
+.step-row{display:flex;justify-content:space-between;padding:9px 13px 0;font-size:10px;color:var(--grey)}
+.step-row .act{font-weight:700;color:var(--pur)}
+
+/* email collection */
+.ec-body{padding:22px 18px}
+.ec-h{font-size:26px;font-weight:700;color:var(--black);margin-bottom:7px;line-height:1.2}
+.ec-sub{font-size:14px;color:var(--black);margin-bottom:3px}
+.ec-req{font-size:12px;color:var(--grey);margin-bottom:18px}
+.ec-field{border:1px solid var(--grey-2);border-radius:var(--r);padding:11px;background:#f5f0ff;margin-bottom:18px}
+.ec-fl{font-size:11px;color:var(--grey);margin-bottom:2px}
+.ec-inp{width:100%;border:none;background:transparent;font-size:14px;color:var(--black);font-family:'Roboto',sans-serif;outline:none}
+.btn-express{width:100%;background:var(--pur);color:#fff;border:none;border-radius:var(--r);padding:13px;font-family:'Roboto',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px}
+.btn-basket{width:100%;background:#fff;color:var(--pur);border:2px solid var(--pur);border-radius:var(--r);padding:11px;font-family:'Roboto',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:14px}
+.ec-legal{font-size:11px;color:var(--black);line-height:1.6}
+.ec-legal a{color:var(--link)}
+
+/* success banner */
+.ok-banner{background:#e8f5e9;border-bottom:2px solid #a5d6a7;padding:9px 13px;font-size:12px;color:#2e7d32;font-weight:500;flex-shrink:0}
+.almost-h{font-size:24px;font-weight:700;color:var(--black);margin:12px 13px 3px}
+.almost-sub{font-size:12px;color:var(--black);margin:0 13px 1px}
+.almost-req{font-size:11px;color:var(--grey);margin:0 13px 10px}
+
+/* dvla */
+.dvla-note{font-size:10px;color:var(--grey);margin:2px 0 6px;font-style:italic}
+.car-detail{border:1px solid #a5d6a7;border-radius:var(--rsm);padding:8px 11px;font-size:13px;color:var(--success,#347e7a);background:#f1faf1;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.car-detail .dvla-lbl{font-size:10px;color:#888;width:50px;flex-shrink:0}
+.car-detail .dvla-val{font-weight:500;color:var(--black)}
+
+/* section title */
+.sec-step{font-size:10px;color:var(--grey);margin-bottom:1px}
+.sec-title{font-size:15px;font-weight:700;color:var(--pur);margin-bottom:1px}
+.sec-sub{font-size:11px;color:var(--grey);margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<!-- prototype controls -->
+<div class="proto-ctrl" id="proto-ctrl">
+  <button class="back-btn" id="btn-back" onclick="goBack()" style="visibility:hidden">‹</button>
+  <button class="market-btn active" id="btn-uk" onclick="setMarket('uk')">🇬🇧 English</button>
+  <button class="market-btn" id="btn-nl" onclick="setMarket('nl')">🇳🇱 Nederlands</button>
+  <span class="step-lbl" id="step-lbl">Email</span>
+</div>
+
+<!-- ══ SCREEN 1: EMAIL COLLECTION ══ -->
+<div class="col" id="col-uk-email" style="display:none">
+  <span class="col-lbl">1 · Email Collection</span>
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>12:43</span><div class="sb-r">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="white"><rect x="0" y="2.5" width="2.5" height="8.5" rx=".5"/><rect x="4" y="1.5" width="2.5" height="9.5" rx=".5"/><rect x="8" y="0" width="2.5" height="11" rx=".5"/><rect x="12" y="0" width="2.5" height="11" rx=".5" opacity=".35"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="white"><path d="M7.5 2.2C5.3 2.2 3.2 3.1 1.7 4.6L0 3C1.9 1.1 4.6 0 7.5 0s5.6 1.1 7.5 3L13.3 4.6C11.8 3.1 9.7 2.2 7.5 2.2z"/><path d="M7.5 5.1c-1.4 0-2.6.6-3.5 1.4L2.2 5C3.5 3.7 5.4 3 7.5 3s4 .7 5.3 2l-1.8 1.5C10.1 5.7 8.9 5.1 7.5 5.1z"/><circle cx="7.5" cy="9" r="2"/></svg>
+      <svg width="23" height="11" viewBox="0 0 23 11"><rect x="0" y=".5" width="20" height="10" rx="2" stroke="white" stroke-width="1" fill="none"/><rect x="1" y="1.5" width="16" height="8" rx="1" fill="white"/><rect x="21" y="3.5" width="2" height="4" rx="1" fill="white" opacity=".4"/></svg>
+    </div></div>
+    <div class="nav">
+      <div class="logo"><span class="h">holiday</span><span class="e">extras</span></div>
+      <div class="nav-r"><div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="9" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg><span>Support</span></div></div>
+    </div>
+    <div class="ybar"></div>
+    <div class="scroll-body">
+    <div class="ec-body">
+      <div class="ec-h">Speedy Booking</div>
+      <div class="ec-sub">All we need to get started is your email address.</div>
+      <div class="ec-req">All fields are required unless specified.</div>
+      <div class="ec-field">
+        <div class="ec-fl">Email</div>
+        <input class="ec-inp" type="email" value="paul.constable@holidayextras.com">
+      </div>
+      <button class="btn-express" onclick="flowType='express';navigate('uk','checkout')">Proceed to checkout</button>
+      <button class="btn-basket" onclick="flowType='basket';navigate('uk','basket')">Review your details</button>
+      <div class="ec-legal">By clicking "Proceed to checkout" or "Review your details", you agree to our <a href="#">terms and conditions</a> and have read our <a href="#">privacy policy</a></div>
+    </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══ SCREEN 2: ADD TO BASKET ══ -->
+<div class="col" id="col-uk-basket" style="display:none">
+  <span class="col-lbl">2a · Add to Basket</span>
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>9:41</span><div class="sb-r">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="white"><rect x="0" y="2.5" width="2.5" height="8.5" rx=".5"/><rect x="4" y="1.5" width="2.5" height="9.5" rx=".5"/><rect x="8" y="0" width="2.5" height="11" rx=".5"/><rect x="12" y="0" width="2.5" height="11" rx=".5" opacity=".35"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="white"><path d="M7.5 2.2C5.3 2.2 3.2 3.1 1.7 4.6L0 3C1.9 1.1 4.6 0 7.5 0s5.6 1.1 7.5 3L13.3 4.6C11.8 3.1 9.7 2.2 7.5 2.2z"/><path d="M7.5 5.1c-1.4 0-2.6.6-3.5 1.4L2.2 5C3.5 3.7 5.4 3 7.5 3s4 .7 5.3 2l-1.8 1.5C10.1 5.7 8.9 5.1 7.5 5.1z"/><circle cx="7.5" cy="9" r="2"/></svg>
+      <svg width="23" height="11" viewBox="0 0 23 11"><rect x="0" y=".5" width="20" height="10" rx="2" stroke="white" stroke-width="1" fill="none"/><rect x="1" y="1.5" width="16" height="8" rx="1" fill="white"/><rect x="21" y="3.5" width="2" height="4" rx="1" fill="white" opacity=".4"/></svg>
+    </div></div>
+    <div class="nav">
+      <div class="logo"><span class="h">holiday</span><span class="e">extras</span></div>
+      <div class="nav-r"><div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="9" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg><span>Support</span></div><div class="avatar">CH</div></div>
+    </div>
+    <div class="pcard">
+      <div class="prow">
+        <div class="thumb"><div class="tb" style="background:#3d0a5e"><div class="tb-txt"><span style="color:#fce400">purple</span>parking<br><span style="font-size:5px;opacity:.8">MEET AND GREET</span></div></div><div class="tbar">NORTH TERMINAL</div></div>
+        <div class="pinfo">
+          <div style="display:flex;justify-content:space-between"><div class="pname">Purple Parking<br>Meet &amp; Greet</div><div class="pprice">£98.10</div></div>
+          <div class="pdates"><strong>From:</strong> Mon 9 Feb '26 at 1:00pm<br><strong>To:</strong> Mon 23 Feb '26 at 11:00pm</div>
+        </div>
+      </div>
+      <div class="edit-link" onclick="jbReturnMarket='uk';jbReturnStep='basket';navigate('uk','justbooked')">✏️ Edit booking</div>
+    </div>
+    <div class="scroll-body">
+    <div class="fbody" style="padding-bottom:12px">
+      <div class="sec-step">Step 1 of 2</div>
+      <div class="sec-title">Confirm Your Details</div>
+      <div class="sec-sub">Please confirm the following information:</div>
+
+      <div class="field-hd">Vehicle Registration <span class="req-mark">*</span></div>
+      <input class="plate-inp" id="atb-reg" type="text" placeholder="Enter reg..." oninput="dvlaLookup(this,'atb')" autocomplete="on" name="vehicle-registration">
+      <a class="skip-link" href="#">Don't know yet? Skip and do this later</a>
+      <div id="atb-dvla" style="display:none">
+        <div class="dvla-note">✅ Details found via DVLA</div>
+        <div class="car-detail"><span class="dvla-lbl">Make</span><span class="dvla-val" id="atb-make"></span></div>
+        <div class="car-detail"><span class="dvla-lbl">Model</span><span class="dvla-val" id="atb-model"></span></div>
+        <div class="car-detail"><span class="dvla-lbl">Colour</span><span class="dvla-val" id="atb-colour"></span></div>
+      </div>
+
+      <div class="field-hd">Departing flight London Heathrow LHR <span class="req-mark">*</span></div>
+      <div class="flight-row"><span style="color:#232323;font-weight:500">Malaga AGP · EZY 1234 · 9 Feb '26 · 13:00</span><span class="flight-ct" style="color:#347e7a">1 ✓</span></div>
+
+      <div class="field-hd">Return flight <span class="req-mark">*</span></div>
+      <div class="flight-row"><span style="color:#232323;font-weight:500">Gatwick LGW · EZY 1235 · 23 Feb '26 · 18:45</span><span class="flight-ct" style="color:#347e7a">1 ✓</span></div>
+
+      <div class="field-hd">Lead Traveller</div>
+      <div class="fg"><label class="fl">Name <span class="req-mark">*</span></label><input class="fi" type="text" placeholder="Name"></div>
+      <div class="email-row" style="margin-bottom:8px"><span class="email-txt">charlotte.hickman@holidayextras.com</span><span class="pencil">✏️</span></div>
+      <div class="fg">
+        <label class="fl">Mobile Number <span class="req-mark">*</span></label>
+        <div class="ph-row"><select class="flag-sel" name="country-code" autocomplete="tel-country-code"><option value="+44">🇬🇧 +44</option><option value="+31">🇳🇱 +31</option><option value="+49">🇩🇪 +49</option><option value="+33">🇫🇷 +33</option><option value="+32">🇧🇪 +32</option><option value="+353">🇮🇪 +353</option><option value="+34">🇪🇸 +34</option><option value="+39">🇮🇹 +39</option></select><input class="phone-fi" type="tel" placeholder="Mobile" name="tel" autocomplete="tel"></div>
+      </div>
+      <div class="fg">
+        <label class="fl">Post code <span class="opt-lbl">(optional)</span></label>
+        <div class="pc-row"><input class="pc-fi" id="atb-pc" type="text" placeholder="Post code" name="postal-code" autocomplete="postal-code"><button class="pc-btn" onclick="pcSearch('atb-pc','atb-addr')">Search</button></div>
+        <div id="atb-addr" style="display:none;margin-top:6px;font-size:12px;color:#232323;border:1px solid #c2c2c5;border-radius:6px;padding:8px 10px;background:#fafafa;line-height:1.6"></div>
+      </div>
+
+      <div class="field-hd">Travelling With</div>
+      <div class="trav-row"><input class="age-fi" type="text" placeholder="Age"><span style="font-size:18px;color:#ccc">👤</span><span class="add-trav">— Traveller +</span></div>
+
+      <button class="cont-btn" id="uk-basket-cta" onclick="navigate('uk','checkout')">Continue to Payment · £98.10</button>
+      <div class="comms">Your <a href="#">communication preferences</a> have been set, you can manage them in your account anytime.</div>
+    </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══ SCREEN 3: EXPRESS CHECKOUT UK ══ -->
+<div class="col" id="col-uk-checkout" style="display:none">
+  <span class="col-lbl">2b · Express Checkout (UK)</span>
+  <div class="phone"><div class="screen" id="uk-screen">
+    <div class="sb"><span>9:41</span><div class="sb-r">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="white"><rect x="0" y="2.5" width="2.5" height="8.5" rx=".5"/><rect x="4" y="1.5" width="2.5" height="9.5" rx=".5"/><rect x="8" y="0" width="2.5" height="11" rx=".5"/><rect x="12" y="0" width="2.5" height="11" rx=".5" opacity=".35"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="white"><path d="M7.5 2.2C5.3 2.2 3.2 3.1 1.7 4.6L0 3C1.9 1.1 4.6 0 7.5 0s5.6 1.1 7.5 3L13.3 4.6C11.8 3.1 9.7 2.2 7.5 2.2z"/><path d="M7.5 5.1c-1.4 0-2.6.6-3.5 1.4L2.2 5C3.5 3.7 5.4 3 7.5 3s4 .7 5.3 2l-1.8 1.5C10.1 5.7 8.9 5.1 7.5 5.1z"/><circle cx="7.5" cy="9" r="2"/></svg>
+      <svg width="23" height="11" viewBox="0 0 23 11"><rect x="0" y=".5" width="20" height="10" rx="2" stroke="white" stroke-width="1" fill="none"/><rect x="1" y="1.5" width="16" height="8" rx="1" fill="white"/><rect x="21" y="3.5" width="2" height="4" rx="1" fill="white" opacity=".4"/></svg>
+    </div></div>
+    <div class="nav">
+      <div class="logo"><span class="h">holiday</span><span class="e">extras</span></div>
+      <div class="nav-r"><div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="9" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg><span>Support</span></div><div class="avatar">CH</div></div>
+    </div>
+    <!-- NO lozenges, edit link present -->
+    <div class="pcard">
+      <div class="prow">
+        <div class="thumb"><div class="tb" style="background:#3d0a5e"><div class="tb-txt"><span style="color:#fce400">purple</span>parking<br><span style="font-size:5px;opacity:.8">MEET AND GREET</span></div></div><div class="tbar">NORTH TERMINAL</div></div>
+        <div class="pinfo">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="pname">Purple Parking<br>Meet &amp; Greet</div><div class="pprice">£98.10</div></div>
+          <div class="pdates"><strong>From:</strong> Mon 9 Feb '26 at 1:00pm<br><strong>To:</strong> Mon 23 Feb '26 at 11:00pm</div>
+        </div>
+      </div>
+      <div class="edit-link" onclick="jbReturnMarket='uk';jbReturnStep='checkout';navigate('uk','justbooked')">✏️ Edit booking</div>
+    </div>
+    <div class="scroll-body">
+    <div class="fbody">
+      <!-- NO name field -->
+      <div class="email-row"><span class="email-txt">charlotte.hickman@holidayextras.com</span><span class="pencil">✏️</span></div>
+      <div class="info-row">
+        <div class="info-ic" onclick="toggleInfo('uk')" style="cursor:pointer;flex-shrink:0">i</div>
+        <span>We'll confirm the rest of your details after payment.</span>
+      </div>
+      <div id="uk-info-detail" style="display:none;font-size:11px;color:var(--pur);font-style:italic;padding:7px 10px;background:var(--pur-lt);border-radius:var(--r);margin-bottom:8px;border:1px solid #d5c8ef;line-height:1.5">
+        We'll collect your name, vehicle registration, mobile number and other details in the next step.
+      </div>
+
+      <span class="pay-lbl" id="uk-lbl">Pay £98.10 using:</span>
+      <div class="pay-row">
+        <!-- Card -->
+        <div class="pay-btn sel-card" id="uk-card" onclick="selUK('card')">
+          <svg width="32" height="22" viewBox="0 0 32 22"><rect width="32" height="22" rx="4" fill="#1a1f71"/><rect y="6" width="32" height="6" fill="rgba(255,255,255,.25)"/><rect x="3" y="15" width="10" height="4" rx="1" fill="#fce400"/></svg>
+        </div>
+        <!-- Apple Pay official SVG — full card mark fills button -->
+        <div class="pay-btn" id="uk-apple" onclick="selUK('apple')" style="background:#000;border-color:#000">
+          <svg width="100%" height="100%" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="fill:#fff;max-height:38px"><path d="M2.15 4.318a42.16 42.16 0 0 0-.454.003c-.15.005-.303.013-.452.04a1.44 1.44 0 0 0-1.06.772c-.07.138-.114.278-.14.43-.028.148-.037.3-.04.45A10.2 10.2 0 0 0 0 6.222v11.557c0 .07.002.138.003.207.004.15.013.303.04.452.027.15.072.291.142.429a1.436 1.436 0 0 0 .63.63c.138.07.278.115.43.142.148.027.3.036.45.04l.208.003h20.194l.207-.003c.15-.004.303-.013.452-.04.15-.027.291-.071.428-.141a1.432 1.432 0 0 0 .631-.631c.07-.138.115-.278.141-.43.027-.148.036-.3.04-.45.002-.07.003-.138.003-.208l.001-.246V6.221c0-.07-.002-.138-.004-.207a2.995 2.995 0 0 0-.04-.452 1.446 1.446 0 0 0-1.2-1.201 3.022 3.022 0 0 0-.452-.04 10.448 10.448 0 0 0-.453-.003zm0 .512h19.942c.066 0 .131.002.197.003.115.004.25.01.375.032.109.02.2.05.287.094a.927.927 0 0 1 .407.407.997.997 0 0 1 .094.288c.022.123.028.258.031.374.002.065.003.13.003.197v11.552c0 .065 0 .13-.003.196-.003.115-.009.25-.032.375a.927.927 0 0 1-.5.693 1.002 1.002 0 0 1-.286.094 2.598 2.598 0 0 1-.373.032l-.2.003H1.906c-.066 0-.133-.002-.196-.003a2.61 2.61 0 0 1-.375-.032c-.109-.02-.2-.05-.288-.094a.918.918 0 0 1-.406-.407 1.006 1.006 0 0 1-.094-.288 2.531 2.531 0 0 1-.032-.373 9.588 9.588 0 0 1-.002-.197V6.224c0-.065 0-.131.002-.197.004-.114.01-.248.032-.375.02-.108.05-.199.094-.287a.925.925 0 0 1 .407-.406 1.03 1.03 0 0 1 .287-.094c.125-.022.26-.029.375-.032.065-.002.131-.002.196-.003zm4.71 3.7c-.3.016-.668.199-.88.456-.191.22-.36.58-.316.918.338.03.675-.169.888-.418.205-.258.345-.603.308-.955zm2.207.42v5.493h.852v-1.877h1.18c1.078 0 1.835-.739 1.835-1.812 0-1.07-.742-1.805-1.808-1.805zm.852.719h.982c.739 0 1.161.396 1.161 1.089 0 .692-.422 1.092-1.164 1.092h-.979zm-3.154.3c-.45.01-.83.28-1.05.28-.235 0-.593-.264-.981-.257a1.446 1.446 0 0 0-1.23.747c-.527.908-.139 2.255.374 2.995.249.366.549.769.944.754.373-.014.52-.242.973-.242.454 0 .586.242.98.235.41-.007.667-.366.915-.733.286-.417.403-.82.41-.841-.007-.008-.79-.308-.797-1.209-.008-.754.615-1.113.644-1.135-.352-.52-.9-.578-1.09-.593a1.123 1.123 0 0 0-.092-.002zm8.204.397c-.99 0-1.606.533-1.652 1.256h.777c.072-.358.369-.586.845-.586.502 0 .803.266.803.711v.309l-1.097.064c-.951.054-1.488.484-1.488 1.184 0 .72.548 1.207 1.332 1.207.526 0 1.032-.281 1.264-.727h.019v.659h.788v-2.76c0-.803-.62-1.317-1.591-1.317zm1.94.072l1.446 4.009c0 .003-.073.24-.073.247-.125.41-.33.571-.711.571-.069 0-.206 0-.267-.015v.666c.06.011.267.019.335.019.83 0 1.226-.312 1.568-1.283l1.5-4.214h-.868l-1.012 3.259h-.015l-1.013-3.26zm-1.167 2.189v.316c0 .521-.45.917-1.024.917-.442 0-.731-.228-.731-.579 0-.342.278-.56.769-.593z"/></svg>
+        </div>
+        <!-- PayPal official SVG -->
+        <div class="pay-btn" id="uk-paypal" onclick="selUK('paypal')">
+          <svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#003087" d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86"/><path fill="#009cde" d="M22.177 10.199c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686"/><path fill="#012169" d="M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></svg>
+        </div>
+        <!-- Pay Later -->
+        <div class="pay-btn" id="uk-paylater" onclick="selUK('paylater')">
+          <span style="font-size:9px;font-weight:700;color:#444;text-align:center;line-height:1.3">Pay<br>Later</span>
+        </div>
+      </div>
+
+      <!-- card panel -->
+      <div class="card-panel" id="uk-cpanel">
+        <div class="cn-inp"><input type="text" placeholder="Credit / Debit / Amex Card Number" autocomplete="cc-number" maxlength="19" oninput="this.value=this.value.replace(/[^0-9 ]/g,'')"><svg width="26" height="18" viewBox="0 0 28 20"><rect width="28" height="20" rx="3" fill="#e0e0e0"/><rect y="5" width="28" height="5" fill="#bbb"/><rect x="4" y="13" width="8" height="3" rx="1" fill="#999"/></svg></div>
+        <div class="cr"><input class="mini" type="text" placeholder="MM / YY" autocomplete="cc-exp" maxlength="7"><input class="mini" type="text" placeholder="CVC" autocomplete="cc-csc" maxlength="4"></div>
+        <div class="acc-row"><span class="acc-lbl">We accept:</span>
+          <!-- Visa -->
+          <svg width="40" height="26" viewBox="0 0 40 26" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="26" rx="4" fill="#fff" stroke="#ddd" stroke-width="1"/><text x="20" y="18" text-anchor="middle" font-family="'Times New Roman',serif" font-size="16" font-weight="900" font-style="italic" fill="#1A1F71" letter-spacing="-1">VISA</text></svg>
+          <!-- Mastercard -->
+          <svg width="40" height="26" viewBox="0 0 40 26" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="26" rx="4" fill="#fff" stroke="#ddd" stroke-width="1"/><circle cx="15" cy="13" r="8" fill="#EB001B"/><circle cx="25" cy="13" r="8" fill="#F79E1B"/><path d="M20 6.5a8 8 0 0 1 0 13 8 8 0 0 1 0-13z" fill="#FF5F00"/></svg>
+          <!-- Amex -->
+          <svg width="40" height="26" viewBox="0 0 40 26" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="26" rx="4" fill="#016FD0"/><text x="20" y="11" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="5.5" font-weight="700" fill="#fff" letter-spacing=".8">AMERICAN</text><text x="20" y="18" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="6" font-weight="700" fill="#fff" letter-spacing=".6">EXPRESS</text></svg>
+          <!-- Maestro -->
+          <svg width="40" height="26" viewBox="0 0 40 26" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="26" rx="4" fill="#fff" stroke="#ddd" stroke-width="1"/><circle cx="15" cy="13" r="8" fill="#0061A5"/><circle cx="25" cy="13" r="8" fill="#CC0001"/><text x="20" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.5" font-weight="400" fill="#fff" letter-spacing="-.2">maestro</text></svg>
+        </div>
+      </div>
+      <div id="uk-notice" style="display:none"></div>
+    </div>
+
+    <!-- add-ons — tighter spacing -->
+    <div class="addons">
+      <div class="ao-div"></div>
+      <span class="ao-bundle">Return Cover and Text Confirmation in a single bundle.</span>
+      <div class="ao-item"><div class="ao-check"><input type="checkbox" id="a1" data-price="2.69" onchange="updateUKTotal()"><label for="a1">Cover all bases (£2.69)</label></div></div>
+      <div class="ao-item">
+        <div class="ao-title">Late Return Cover</div>
+        <div class="ao-desc">Protect against overstay charges for 48 hours in case your return flight is delayed. Terms apply</div>
+        <div class="ao-check"><input type="checkbox" id="a2" data-price="1.99" onchange="updateUKTotal()"><label for="a2">Cover late returns (£1.99)</label></div>
+      </div>
+      <div class="ao-item">
+        <div class="ao-title">Text Message Confirmation (UK Only)</div>
+        <div class="ao-desc">Confirmation sent direct to your phone via SMS</div>
+        <div class="ao-check"><input type="checkbox" id="a3" data-price="0.99" onchange="updateUKTotal()"><label for="a3">Send SMS confirmation (99p)</label></div>
+      </div>
+      <div class="ao-item">
+        <div class="ao-title">No Fly Cover</div>
+        <div class="ao-desc">A full refund if your flight is cancelled after you've already parked your car</div>
+        <div class="ao-check"><input type="checkbox" id="a4" data-price="0.99" onchange="updateUKTotal()"><label for="a4">Cover on the day cancellations (99p)</label></div>
+      </div>
+      <div class="ao-item">
+        <div class="ao-title">Donation to charity</div>
+        <div class="ao-desc">Make your trip count and protect the destinations you love.</div>
+        <div class="ao-check"><input type="checkbox" id="a5" data-price="0.99" onchange="updateUKTotal()"><label for="a5">Travel Foundation Donation (99p)</label></div>
+      </div>
+    </div>
+    </div>
+
+    <!-- sticky CTA -->
+    <div class="sticky">
+      <button class="cta cta-pur" id="uk-cta" onclick="pay('uk')">🔒 Pay £98.10</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══ SCREEN 4: ALMOST DONE (UK) ══ -->
+<div class="col" id="col-uk-done" style="display:none">
+  <span class="col-lbl">3 · Almost Done (UK)</span>
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>9:41</span><div class="sb-r">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="white"><rect x="0" y="2.5" width="2.5" height="8.5" rx=".5"/><rect x="4" y="1.5" width="2.5" height="9.5" rx=".5"/><rect x="8" y="0" width="2.5" height="11" rx=".5"/><rect x="12" y="0" width="2.5" height="11" rx=".5" opacity=".35"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="white"><path d="M7.5 2.2C5.3 2.2 3.2 3.1 1.7 4.6L0 3C1.9 1.1 4.6 0 7.5 0s5.6 1.1 7.5 3L13.3 4.6C11.8 3.1 9.7 2.2 7.5 2.2z"/><path d="M7.5 5.1c-1.4 0-2.6.6-3.5 1.4L2.2 5C3.5 3.7 5.4 3 7.5 3s4 .7 5.3 2l-1.8 1.5C10.1 5.7 8.9 5.1 7.5 5.1z"/><circle cx="7.5" cy="9" r="2"/></svg>
+      <svg width="23" height="11" viewBox="0 0 23 11"><rect x="0" y=".5" width="20" height="10" rx="2" stroke="white" stroke-width="1" fill="none"/><rect x="1" y="1.5" width="16" height="8" rx="1" fill="white"/><rect x="21" y="3.5" width="2" height="4" rx="1" fill="white" opacity=".4"/></svg>
+    </div></div>
+    <div class="nav"><div class="logo"><span class="h">holiday</span><span class="e">extras</span></div><div class="nav-r"><div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="9" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg><span>Support</span></div></div></div>
+
+    <div class="ok-banner">✅ Payment successful. Booking ref: HONYGW</div>
+    <div class="scroll-body">
+    <div style="padding:0 13px 16px">
+      <div class="almost-h" style="margin:12px 0 3px">Almost done</div>
+      <div class="almost-sub" style="margin:0 0 1px">Please confirm the following information:</div>
+      <div class="almost-req" style="margin:0 0 10px">All fields are required unless specified.</div>
+
+      <div class="field-hd">Vehicle Registration <span class="req-mark">*</span></div>
+      <input class="plate-inp" id="ad-reg" type="text" value="GL15BOU" oninput="dvlaLookup(this,'ad')">
+      <a class="skip-link" href="#">Don't know yet? Skip and do this later free of charge.</a>
+      <div id="ad-dvla">
+        <div class="dvla-note">✅ Details found via DVLA</div>
+        <div class="car-detail"><span class="dvla-lbl">Make</span><span class="dvla-val" id="ad-make">Volkswagen</span></div>
+        <div class="car-detail"><span class="dvla-lbl">Model</span><span class="dvla-val" id="ad-model">Golf</span></div>
+        <div class="car-detail"><span class="dvla-lbl">Colour</span><span class="dvla-val" id="ad-colour">Silver</span></div>
+      </div>
+
+      <div class="field-hd">Lead Traveller</div>
+      <div class="fg" style="display:flex;gap:6px">
+        <div style="border:1px solid var(--grey-2);border-radius:var(--rsm);padding:8px 10px;font-size:12px;color:#aaa;min-width:70px;display:flex;align-items:center;gap:3px">Title ▾</div>
+        <input class="fi" style="flex:1" type="text" placeholder="Name" value="Charlotte Hickman" autocomplete="name">
+      </div>
+      <div class="fg"><input class="fi" type="email" placeholder="Email" value="DLG..."></div>
+      <div class="fg">
+        <label class="fl">Mobile Number <span class="req-mark">*</span></label>
+        <div class="ph-row"><select class="flag-sel" name="country-code" autocomplete="tel-country-code"><option value="+44">🇬🇧 +44</option><option value="+31">🇳🇱 +31</option><option value="+49">🇩🇪 +49</option><option value="+33">🇫🇷 +33</option><option value="+32">🇧🇪 +32</option><option value="+353">🇮🇪 +353</option><option value="+34">🇪🇸 +34</option><option value="+39">🇮🇹 +39</option></select><input class="phone-fi" type="tel" placeholder="Mobile" value="07700 900123" autocomplete="tel"></div>
+      </div>
+      <div class="fg">
+        <label class="fl">Postcode <span class="opt-lbl">(optional)</span></label>
+        <div class="pc-row"><input class="pc-fi" id="ad-pc" type="text" placeholder="Post code" autocomplete="postal-code"><button class="pc-btn" onclick="pcSearch('ad-pc','ad-addr')">Search</button></div>
+        <div id="ad-addr" style="display:none;margin-top:6px;font-size:12px;color:#232323;border:1px solid #c2c2c5;border-radius:6px;padding:8px 10px;background:#fafafa;line-height:1.6"></div>
+      </div>
+
+      <div class="field-hd" style="margin-bottom:5px">Traveller ages <span class="opt-lbl">(optional)</span></div>
+      <div class="trav-row"><input class="age-fi" type="text" placeholder="Age" value="38"><span style="font-size:17px;color:#444">👤</span><input class="age-fi" type="text" placeholder="Age" value="35"><span style="font-size:17px;color:#444">👤</span></div>
+      <div style="margin-bottom:10px"><span class="add-trav">⊕ Traveller +</span></div>
+
+      <div class="field-hd">Departing flight Gatwick LGW <span class="req-mark">*</span></div>
+      <div style="font-size:11px;color:var(--grey);margin-bottom:4px">Searching all flights on: 11 Jan '25 📅</div>
+      <div class="flight-row" style="margin-bottom:10px"><span style="color:#232323;font-weight:500">Malaga AGP · EZY 1234 · 9 Feb '26 · 13:00</span><span class="flight-ct" style="color:#347e7a">1 ✓</span></div>
+
+      <div class="field-hd">Return flight <span class="req-mark">*</span></div>
+      <div class="flight-row" style="margin-bottom:3px"><span style="color:#232323;font-weight:500">Gatwick LGW · EZY 1235 · 23 Feb '26 · 18:45</span><span class="flight-ct" style="color:#347e7a">1 ✓</span></div>
+      <a class="skip-link" href="#">Don't know yet? Skip and do this later free of charge.</a>
+
+      <button class="cont-btn" onclick="navigate('uk','justbooked')">Continue</button>
+      <div class="comms">Your <a href="#">communication preferences</a> have been set, you can manage them in your account anytime.</div>
+    </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══ SCREEN 5: EXPRESS CHECKOUT NL ══ -->
+<div class="col" id="col-nl-checkout" style="display:none">
+  <span class="col-lbl">2b · Express Checkout (NL)</span>
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>9:41</span><div class="sb-r">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="white"><rect x="0" y="2.5" width="2.5" height="8.5" rx=".5"/><rect x="4" y="1.5" width="2.5" height="9.5" rx=".5"/><rect x="8" y="0" width="2.5" height="11" rx=".5"/><rect x="12" y="0" width="2.5" height="11" rx=".5" opacity=".35"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="white"><path d="M7.5 2.2C5.3 2.2 3.2 3.1 1.7 4.6L0 3C1.9 1.1 4.6 0 7.5 0s5.6 1.1 7.5 3L13.3 4.6C11.8 3.1 9.7 2.2 7.5 2.2z"/><path d="M7.5 5.1c-1.4 0-2.6.6-3.5 1.4L2.2 5C3.5 3.7 5.4 3 7.5 3s4 .7 5.3 2l-1.8 1.5C10.1 5.7 8.9 5.1 7.5 5.1z"/><circle cx="7.5" cy="9" r="2"/></svg>
+      <svg width="23" height="11" viewBox="0 0 23 11"><rect x="0" y=".5" width="20" height="10" rx="2" stroke="white" stroke-width="1" fill="none"/><rect x="1" y="1.5" width="16" height="8" rx="1" fill="white"/><rect x="21" y="3.5" width="2" height="4" rx="1" fill="white" opacity=".4"/></svg>
+    </div></div>
+    <div class="nav"><div class="logo"><span class="h">holiday</span><span class="e">extras</span></div><div class="nav-r"><div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="9" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg><span>Ondersteuning</span></div><div class="avatar">CH</div></div></div>
+
+    <div class="pcard">
+      <div class="prow">
+        <div class="thumb"><div class="tb" style="background:#8b1a1a"><div class="tb-txt">Schippers<br>Stop</div></div><div class="tbar">EINDHOVEN</div></div>
+        <div class="pinfo">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="pname">Schippers Stop<br>Eindhoven</div><div class="pprice">€95,00</div></div>
+          <!-- Van/Tot (not Van/Naar) -->
+          <div class="pdates"><strong>Van:</strong> ma 9 feb '26 om 13:00<br><strong>Tot:</strong> ma 23 feb '26 om 11:00</div>
+        </div>
+      </div>
+      <div class="edit-link" onclick="jbReturnMarket='nl';jbReturnStep='checkout';navigate('nl','justbooked')">✏️ Bewerk boeking</div>
+    </div>
+    <div class="scroll-body">
+    <div class="fbody">
+      <div class="email-row"><span class="email-txt">charlotte.hickman@holidayextras.com</span><span class="pencil">✏️</span></div>
+      <div class="info-row">
+        <div class="info-ic" onclick="toggleInfo('nl')" style="cursor:pointer;flex-shrink:0">i</div>
+        <span>We bevestigen de rest van je gegevens na betaling.</span>
+      </div>
+      <div id="nl-info-detail" style="display:none;font-size:11px;color:var(--pur);font-style:italic;padding:7px 10px;background:var(--pur-lt);border-radius:var(--r);margin-bottom:8px;border:1px solid #d5c8ef;line-height:1.5">
+        We verzamelen je naam, kenteken, mobiel en overige gegevens in de volgende stap.
+      </div>
+
+      <span class="pay-lbl" id="nl-lbl">Betaal €95,00 via:</span>
+      <div class="pay-row pay-row-7">
+        <!-- iDEAL first — official SVG -->
+        <div class="pay-btn sel-ideal" id="nl-ideal" onclick="selNL('ideal')">
+          <svg width="36" height="26" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#cc0077" d="M.975 2.61v18.782h11.411c6.89 0 10.64-3.21 10.64-9.415 0-6.377-4.064-9.367-10.64-9.367H.975zm11.411-.975C22.491 1.635 24 8.115 24 11.977c0 6.7-4.124 10.39-11.614 10.39H0V1.635h12.386z M2.506 13.357h3.653v6.503H2.506z M6.602 10.082a2.27 2.27 0 1 1-4.54 0 2.27 2.27 0 0 1 4.54 0m1.396-1.057v2.12h.65c.45 0 .867-.13.867-1.077 0-.924-.463-1.043-.867-1.043h-.65zm10.85-1.054h1.053v3.174h1.56c-.428-5.758-4.958-7.002-9.074-7.002H7.999v3.83h.65c1.183 0 1.92.803 1.92 2.095 0 1.333-.719 2.129-1.92 2.129h-.65v7.665h4.388c6.692 0 9.021-3.107 9.103-7.665h-2.64V7.97zm-2.93 2.358h.76l-.348-1.195h-.063l-.35 1.195zm-1.643 1.87l1.274-4.228h1.497l1.274 4.227h-1.095l-.239-.818H15.61l-.24.818h-1.095zm-.505-1.054v1.052h-2.603V7.973h2.519v1.052h-1.467v.49h1.387v1.05H12.22v.58h1.55z"/></svg>
+        </div>
+        <!-- Card -->
+        <div class="pay-btn" id="nl-card" onclick="selNL('card')">
+          <svg width="32" height="22" viewBox="0 0 32 22"><rect width="32" height="22" rx="4" fill="#1a1f71"/><rect y="6" width="32" height="6" fill="rgba(255,255,255,.25)"/><rect x="3" y="15" width="10" height="4" rx="1" fill="#fce400"/></svg>
+        </div>
+        <!-- PayPal -->
+        <div class="pay-btn" id="nl-paypal" onclick="selNL('paypal')">
+          <svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#003087" d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86"/><path fill="#009cde" d="M22.177 10.199c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686"/><path fill="#012169" d="M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></svg>
+        </div>
+        <!-- Bancontact official SVG -->
+        <div class="pay-btn" id="nl-bancontact" onclick="selNL('bancontact')">
+          <svg width="36" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#005498" d="M21.385 9.768h-7.074l-4.293 5.022H1.557L3.84 12.1H1.122C.505 12.1 0 12.616 0 13.25v2.428c0 .633.505 1.15 1.122 1.15h12.933c.617 0 1.46-.384 1.874-.854l1.956-2.225 3.469-3.946.031-.035zm-1.123 1.279l-.751.855.75-.855zm2.616-3.875H9.982c-.617 0-1.462.384-1.876.853l-5.49 6.208h7.047l4.368-5.02h8.424l-2.263 2.689h2.686c.617 0 1.122-.518 1.122-1.151V8.323c0-.633-.505-1.15-1.122-1.15zm-1.87 3.024l-.374.427-.1.114.474-.54z"/></svg>
+        </div>
+        <!-- Apple Pay -->
+        <div class="pay-btn" id="nl-apple" onclick="selNL('apple')" style="background:#000;border-color:#000">
+          <svg width="100%" height="100%" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="fill:#fff;max-height:38px"><path d="M2.15 4.318a42.16 42.16 0 0 0-.454.003c-.15.005-.303.013-.452.04a1.44 1.44 0 0 0-1.06.772c-.07.138-.114.278-.14.43-.028.148-.037.3-.04.45A10.2 10.2 0 0 0 0 6.222v11.557c0 .07.002.138.003.207.004.15.013.303.04.452.027.15.072.291.142.429a1.436 1.436 0 0 0 .63.63c.138.07.278.115.43.142.148.027.3.036.45.04l.208.003h20.194l.207-.003c.15-.004.303-.013.452-.04.15-.027.291-.071.428-.141a1.432 1.432 0 0 0 .631-.631c.07-.138.115-.278.141-.43.027-.148.036-.3.04-.45.002-.07.003-.138.003-.208l.001-.246V6.221c0-.07-.002-.138-.004-.207a2.995 2.995 0 0 0-.04-.452 1.446 1.446 0 0 0-1.2-1.201 3.022 3.022 0 0 0-.452-.04 10.448 10.448 0 0 0-.453-.003zm0 .512h19.942c.066 0 .131.002.197.003.115.004.25.01.375.032.109.02.2.05.287.094a.927.927 0 0 1 .407.407.997.997 0 0 1 .094.288c.022.123.028.258.031.374.002.065.003.13.003.197v11.552c0 .065 0 .13-.003.196-.003.115-.009.25-.032.375a.927.927 0 0 1-.5.693 1.002 1.002 0 0 1-.286.094 2.598 2.598 0 0 1-.373.032l-.2.003H1.906c-.066 0-.133-.002-.196-.003a2.61 2.61 0 0 1-.375-.032c-.109-.02-.2-.05-.288-.094a.918.918 0 0 1-.406-.407 1.006 1.006 0 0 1-.094-.288 2.531 2.531 0 0 1-.032-.373 9.588 9.588 0 0 1-.002-.197V6.224c0-.065 0-.131.002-.197.004-.114.01-.248.032-.375.02-.108.05-.199.094-.287a.925.925 0 0 1 .407-.406 1.03 1.03 0 0 1 .287-.094c.125-.022.26-.029.375-.032.065-.002.131-.002.196-.003zm4.71 3.7c-.3.016-.668.199-.88.456-.191.22-.36.58-.316.918.338.03.675-.169.888-.418.205-.258.345-.603.308-.955zm2.207.42v5.493h.852v-1.877h1.18c1.078 0 1.835-.739 1.835-1.812 0-1.07-.742-1.805-1.808-1.805zm.852.719h.982c.739 0 1.161.396 1.161 1.089 0 .692-.422 1.092-1.164 1.092h-.979zm-3.154.3c-.45.01-.83.28-1.05.28-.235 0-.593-.264-.981-.257a1.446 1.446 0 0 0-1.23.747c-.527.908-.139 2.255.374 2.995.249.366.549.769.944.754.373-.014.52-.242.973-.242.454 0 .586.242.98.235.41-.007.667-.366.915-.733.286-.417.403-.82.41-.841-.007-.008-.79-.308-.797-1.209-.008-.754.615-1.113.644-1.135-.352-.52-.9-.578-1.09-.593a1.123 1.123 0 0 0-.092-.002zm8.204.397c-.99 0-1.606.533-1.652 1.256h.777c.072-.358.369-.586.845-.586.502 0 .803.266.803.711v.309l-1.097.064c-.951.054-1.488.484-1.488 1.184 0 .72.548 1.207 1.332 1.207.526 0 1.032-.281 1.264-.727h.019v.659h.788v-2.76c0-.803-.62-1.317-1.591-1.317zm1.94.072l1.446 4.009c0 .003-.073.24-.073.247-.125.41-.33.571-.711.571-.069 0-.206 0-.267-.015v.666c.06.011.267.019.335.019.83 0 1.226-.312 1.568-1.283l1.5-4.214h-.868l-1.012 3.259h-.015l-1.013-3.26zm-1.167 2.189v.316c0 .521-.45.917-1.024.917-.442 0-.731-.228-.731-.579 0-.342.278-.56.769-.593z"/></svg>
+        </div>
+        <!-- Pay Later -->
+        <div class="pay-btn" id="nl-paylater" onclick="selNL('paylater')">
+          <span style="font-size:9px;font-weight:700;color:#444;text-align:center;line-height:1.3">Later<br>betalen</span>
+        </div>
+        <!-- SEPA -->
+        <div class="pay-btn" id="nl-sepa" onclick="selNL('sepa')">
+          <span style="font-size:9px;font-weight:700;color:#005a9e;text-align:center;line-height:1.3;letter-spacing:-.3px">SEPA</span>
+        </div>
+      </div>
+
+      <div id="nl-notice" style="display:none"></div>
+      <div id="nl-cpanel" style="display:none" class="card-panel">
+        <div class="cn-inp"><input type="text" placeholder="Kaartnummer" autocomplete="cc-number" maxlength="19" oninput="this.value=this.value.replace(/[^0-9 ]/g,'')"><svg width="26" height="18" viewBox="0 0 28 20"><rect width="28" height="20" rx="3" fill="#e0e0e0"/><rect y="5" width="28" height="5" fill="#bbb"/><rect x="4" y="13" width="8" height="3" rx="1" fill="#999"/></svg></div>
+        <div class="cr"><input class="mini" type="text" placeholder="MM / JJ" autocomplete="cc-exp" maxlength="7"><input class="mini" type="text" placeholder="CVC" autocomplete="cc-csc" maxlength="4"></div>
+        <div class="acc-row"><span class="acc-lbl">We accepteren:</span>
+          <!-- Visa -->
+          <svg width="40" height="26" viewBox="0 0 40 26" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="26" rx="4" fill="#fff" stroke="#ddd" stroke-width="1"/><text x="20" y="18" text-anchor="middle" font-family="'Times New Roman',serif" font-size="16" font-weight="900" font-style="italic" fill="#1A1F71" letter-spacing="-1">VISA</text></svg>
+          <!-- Mastercard -->
+          <svg width="40" height="26" viewBox="0 0 40 26" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="26" rx="4" fill="#fff" stroke="#ddd" stroke-width="1"/><circle cx="15" cy="13" r="8" fill="#EB001B"/><circle cx="25" cy="13" r="8" fill="#F79E1B"/><path d="M20 6.5a8 8 0 0 1 0 13 8 8 0 0 1 0-13z" fill="#FF5F00"/></svg>
+          <!-- Amex -->
+          <svg width="40" height="26" viewBox="0 0 40 26" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="26" rx="4" fill="#016FD0"/><text x="20" y="11" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="5.5" font-weight="700" fill="#fff" letter-spacing=".8">AMERICAN</text><text x="20" y="18" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="6" font-weight="700" fill="#fff" letter-spacing=".6">EXPRESS</text></svg>
+          <!-- Maestro -->
+          <svg width="40" height="26" viewBox="0 0 40 26" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="26" rx="4" fill="#fff" stroke="#ddd" stroke-width="1"/><circle cx="15" cy="13" r="8" fill="#0061A5"/><circle cx="25" cy="13" r="8" fill="#CC0001"/><text x="20" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.5" font-weight="400" fill="#fff" letter-spacing="-.2">maestro</text></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="addons">
+      <div class="ao-div"></div>
+      <div class="ao-item">
+        <div class="ao-title">Dekking late terugkeer</div>
+        <div class="ao-desc">Bescherming bij vertraging van uw terugvlucht. Voorwaarden van toepassing</div>
+        <div class="ao-check"><input type="checkbox" id="n1" data-price="1.99" onchange="updateNLTotal()"><label for="n1">Dekking late terugkeer (€1,99)</label></div>
+      </div>
+      <div class="ao-item">
+        <div class="ao-title">Vlucht annuleringsdekking</div>
+        <div class="ao-desc">Volledige terugbetaling als uw vlucht wordt geannuleerd</div>
+        <div class="ao-check"><input type="checkbox" id="n2" data-price="0.99" onchange="updateNLTotal()"><label for="n2">Annuleringsdekking (€0,99)</label></div>
+      </div>
+    </div>
+    </div>
+
+    <div class="sticky">
+      <button class="cta cta-ideal" id="nl-cta" onclick="pay('nl')">🔒 Betaal met iDEAL · €95,00</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══ SCREEN 6: EMAIL COLLECTION (NL) ══ -->
+<div class="col" id="col-nl-email" style="display:none">
+  <span class="col-lbl">1 · E-mail (NL)</span>
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>12:43</span><div class="sb-r">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="white"><rect x="0" y="2.5" width="2.5" height="8.5" rx=".5"/><rect x="4" y="1.5" width="2.5" height="9.5" rx=".5"/><rect x="8" y="0" width="2.5" height="11" rx=".5"/><rect x="12" y="0" width="2.5" height="11" rx=".5" opacity=".35"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="white"><path d="M7.5 2.2C5.3 2.2 3.2 3.1 1.7 4.6L0 3C1.9 1.1 4.6 0 7.5 0s5.6 1.1 7.5 3L13.3 4.6C11.8 3.1 9.7 2.2 7.5 2.2z"/><path d="M7.5 5.1c-1.4 0-2.6.6-3.5 1.4L2.2 5C3.5 3.7 5.4 3 7.5 3s4 .7 5.3 2l-1.8 1.5C10.1 5.7 8.9 5.1 7.5 5.1z"/><circle cx="7.5" cy="9" r="2"/></svg>
+      <svg width="23" height="11" viewBox="0 0 23 11"><rect x="0" y=".5" width="20" height="10" rx="2" stroke="white" stroke-width="1" fill="none"/><rect x="1" y="1.5" width="16" height="8" rx="1" fill="white"/><rect x="21" y="3.5" width="2" height="4" rx="1" fill="white" opacity=".4"/></svg>
+    </div></div>
+    <div class="nav">
+      <div class="logo"><span class="h">holiday</span><span class="e">extras</span></div>
+      <div class="nav-r"><div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="9" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg><span>Ondersteuning</span></div></div>
+    </div>
+    <div class="ybar"></div>
+    <div class="scroll-body">
+    <div class="ec-body">
+      <div class="ec-h">Snel boeken</div>
+      <div class="ec-sub">We hebben alleen je e-mailadres nodig om te beginnen.</div>
+      <div class="ec-req">Alle velden zijn verplicht tenzij anders aangegeven.</div>
+      <div class="ec-field">
+        <div class="ec-fl">E-mailadres</div>
+        <input class="ec-inp" type="email" value="paul.constable@holidayextras.com">
+      </div>
+      <button class="btn-express" onclick="flowType='express';navigate('nl','checkout')">Doorgaan naar afrekenen</button>
+      <button class="btn-basket" onclick="flowType='basket';navigate('nl','basket')">Controleer je gegevens</button>
+      <div class="ec-legal">Door op "Doorgaan naar afrekenen" of "Controleer je gegevens" te klikken, ga je akkoord met onze <a href="#">algemene voorwaarden</a> en heb je ons <a href="#">privacybeleid</a> gelezen</div>
+    </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══ SCREEN 7: ADD TO BASKET (NL) ══ -->
+<div class="col" id="col-nl-basket" style="display:none">
+  <span class="col-lbl">2a · Winkelwagen (NL)</span>
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>9:41</span><div class="sb-r">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="white"><rect x="0" y="2.5" width="2.5" height="8.5" rx=".5"/><rect x="4" y="1.5" width="2.5" height="9.5" rx=".5"/><rect x="8" y="0" width="2.5" height="11" rx=".5"/><rect x="12" y="0" width="2.5" height="11" rx=".5" opacity=".35"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="white"><path d="M7.5 2.2C5.3 2.2 3.2 3.1 1.7 4.6L0 3C1.9 1.1 4.6 0 7.5 0s5.6 1.1 7.5 3L13.3 4.6C11.8 3.1 9.7 2.2 7.5 2.2z"/><path d="M7.5 5.1c-1.4 0-2.6.6-3.5 1.4L2.2 5C3.5 3.7 5.4 3 7.5 3s4 .7 5.3 2l-1.8 1.5C10.1 5.7 8.9 5.1 7.5 5.1z"/><circle cx="7.5" cy="9" r="2"/></svg>
+      <svg width="23" height="11" viewBox="0 0 23 11"><rect x="0" y=".5" width="20" height="10" rx="2" stroke="white" stroke-width="1" fill="none"/><rect x="1" y="1.5" width="16" height="8" rx="1" fill="white"/><rect x="21" y="3.5" width="2" height="4" rx="1" fill="white" opacity=".4"/></svg>
+    </div></div>
+    <div class="nav">
+      <div class="logo"><span class="h">holiday</span><span class="e">extras</span></div>
+      <div class="nav-r"><div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="9" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg><span>Ondersteuning</span></div><div class="avatar">CH</div></div>
+    </div>
+    <div class="pcard">
+      <div class="prow">
+        <div class="thumb"><div class="tb" style="background:#8b1a1a"><div class="tb-txt">Schippers<br>Stop</div></div><div class="tbar">EINDHOVEN</div></div>
+        <div class="pinfo">
+          <div style="display:flex;justify-content:space-between"><div class="pname">Schippers Stop<br>Eindhoven</div><div class="pprice">€95,00</div></div>
+          <div class="pdates"><strong>Van:</strong> ma 9 feb '26 om 13:00<br><strong>Tot:</strong> ma 23 feb '26 om 11:00</div>
+        </div>
+      </div>
+      <div class="edit-link" onclick="jbReturnMarket='nl';jbReturnStep='basket';navigate('nl','justbooked')">✏️ Bewerk boeking</div>
+    </div>
+    <div class="scroll-body">
+    <div class="fbody" style="padding-bottom:12px">
+      <div class="sec-step">Stap 1 van 2</div>
+      <div class="sec-title">Bevestig je gegevens</div>
+      <div class="sec-sub">Bevestig de volgende informatie:</div>
+
+      <div class="field-hd">Kenteken <span class="req-mark">*</span></div>
+      <input class="plate-inp" type="text" placeholder="Voer kenteken in..." autocomplete="on" name="vehicle-registration">
+      <a class="skip-link" href="#">Weet je het nog niet? Sla over en doe het later</a>
+      <div class="fg"><label class="fl">Merk <span class="opt-lbl">(optioneel)</span></label><input class="fi optional" type="text" placeholder="Bijv. Volkswagen"></div>
+      <div class="fg"><label class="fl">Model <span class="opt-lbl">(optioneel)</span></label><input class="fi optional" type="text" placeholder="Bijv. Golf"></div>
+      <div class="fg"><label class="fl">Kleur <span class="opt-lbl">(optioneel)</span></label><input class="fi optional" type="text" placeholder="Bijv. Zwart"></div>
+
+      <div class="field-hd">Heenvlucht Eindhoven Airport EIN <span class="req-mark">*</span></div>
+      <div class="flight-row"><span style="color:#232323;font-weight:500">Malaga AGP · TRA 456 · 9 feb '26 · 13:30</span><span class="flight-ct" style="color:#347e7a">1 ✓</span></div>
+
+      <div class="field-hd">Terugvlucht <span class="req-mark">*</span></div>
+      <div class="flight-row"><span style="color:#232323;font-weight:500">Eindhoven EIN · TRA 457 · 23 feb '26 · 17:00</span><span class="flight-ct" style="color:#347e7a">1 ✓</span></div>
+
+      <div class="field-hd">Hoofdreiziger</div>
+      <div class="fg"><label class="fl">Naam <span class="req-mark">*</span></label><input class="fi" type="text" placeholder="Naam"></div>
+      <div class="email-row" style="margin-bottom:8px"><span class="email-txt">charlotte.hickman@holidayextras.com</span><span class="pencil">✏️</span></div>
+      <div class="fg">
+        <label class="fl">Mobiel nummer <span class="req-mark">*</span></label>
+        <div class="ph-row"><select class="flag-sel" name="country-code" autocomplete="tel-country-code"><option value="+31">🇳🇱 +31</option><option value="+44">🇬🇧 +44</option><option value="+49">🇩🇪 +49</option><option value="+33">🇫🇷 +33</option><option value="+32">🇧🇪 +32</option><option value="+353">🇮🇪 +353</option><option value="+34">🇪🇸 +34</option><option value="+39">🇮🇹 +39</option></select><input class="phone-fi" type="tel" placeholder="Mobiel nummer" name="tel" autocomplete="tel"></div>
+      </div>
+      <div class="fg">
+        <label class="fl">Postcode <span class="opt-lbl">(optioneel)</span></label>
+        <div class="pc-row"><input class="pc-fi" id="nl-atb-pc" type="text" placeholder="Postcode" name="postal-code" autocomplete="postal-code"><button class="pc-btn" onclick="pcSearch('nl-atb-pc','nl-atb-addr','nl')">Zoeken</button></div>
+        <div id="nl-atb-addr" style="display:none;margin-top:6px;font-size:12px;color:#232323;border:1px solid #c2c2c5;border-radius:6px;padding:8px 10px;background:#fafafa;line-height:1.6"></div>
+      </div>
+
+      <div class="field-hd">Meereizenden</div>
+      <div class="trav-row"><input class="age-fi" type="text" placeholder="Leeftijd"><span style="font-size:18px;color:#ccc">👤</span><span class="add-trav">— Reiziger +</span></div>
+
+      <button class="cont-btn" id="nl-basket-cta" onclick="navigate('nl','checkout')">Doorgaan naar betaling · €95,00</button>
+      <div class="comms">Je <a href="#">communicatievoorkeuren</a> zijn ingesteld. Je kunt ze op elk moment in je account wijzigen.</div>
+    </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══ SCREEN 8: ALMOST DONE (NL) ══ -->
+<div class="col" id="col-nl-done" style="display:none">
+  <span class="col-lbl">3 · Bijna klaar (NL)</span>
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>9:41</span><div class="sb-r">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="white"><rect x="0" y="2.5" width="2.5" height="8.5" rx=".5"/><rect x="4" y="1.5" width="2.5" height="9.5" rx=".5"/><rect x="8" y="0" width="2.5" height="11" rx=".5"/><rect x="12" y="0" width="2.5" height="11" rx=".5" opacity=".35"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="white"><path d="M7.5 2.2C5.3 2.2 3.2 3.1 1.7 4.6L0 3C1.9 1.1 4.6 0 7.5 0s5.6 1.1 7.5 3L13.3 4.6C11.8 3.1 9.7 2.2 7.5 2.2z"/><path d="M7.5 5.1c-1.4 0-2.6.6-3.5 1.4L2.2 5C3.5 3.7 5.4 3 7.5 3s4 .7 5.3 2l-1.8 1.5C10.1 5.7 8.9 5.1 7.5 5.1z"/><circle cx="7.5" cy="9" r="2"/></svg>
+      <svg width="23" height="11" viewBox="0 0 23 11"><rect x="0" y=".5" width="20" height="10" rx="2" stroke="white" stroke-width="1" fill="none"/><rect x="1" y="1.5" width="16" height="8" rx="1" fill="white"/><rect x="21" y="3.5" width="2" height="4" rx="1" fill="white" opacity=".4"/></svg>
+    </div></div>
+    <div class="nav"><div class="logo"><span class="h">holiday</span><span class="e">extras</span></div><div class="nav-r"><div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="9" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg><span>Ondersteuning</span></div></div></div>
+
+    <div class="ok-banner">✅ Betaling geslaagd. Boekingsnummer: HONYGW</div>
+    <div class="scroll-body">
+    <div style="padding:0 13px 16px">
+      <div class="almost-h" style="margin:12px 0 3px">Bijna klaar</div>
+      <div class="almost-sub" style="margin:0 0 1px">Bevestig de volgende informatie:</div>
+      <div class="almost-req" style="margin:0 0 10px">Alle velden zijn verplicht tenzij anders aangegeven.</div>
+
+      <div class="field-hd">Kenteken <span class="req-mark">*</span></div>
+      <input class="plate-inp" type="text" value="GF-123-X" style="letter-spacing:2px">
+      <a class="skip-link" href="#">Weet je het nog niet? Sla over en doe het later gratis.</a>
+      <div class="fg"><label class="fl">Merk <span class="opt-lbl">(optioneel)</span></label><input class="fi optional" type="text" placeholder="Bijv. Volkswagen"></div>
+      <div class="fg"><label class="fl">Model <span class="opt-lbl">(optioneel)</span></label><input class="fi optional" type="text" placeholder="Bijv. Golf"></div>
+      <div class="fg"><label class="fl">Kleur <span class="opt-lbl">(optioneel)</span></label><input class="fi optional" type="text" placeholder="Bijv. Zwart"></div>
+      <div class="info-row" style="margin-top:-2px">
+        <div class="info-ic">i</div>
+        <span>Merk, model en kleur helpen de parkeerwacht uw auto te identificeren.</span>
+      </div>
+
+      <div class="field-hd">Hoofdreiziger</div>
+      <div class="fg" style="display:flex;gap:6px">
+        <div style="border:1px solid var(--grey-2);border-radius:var(--rsm);padding:8px 10px;font-size:12px;color:#aaa;min-width:70px;display:flex;align-items:center;gap:3px">Aanspr ▾</div>
+        <input class="fi" style="flex:1" type="text" placeholder="Naam" value="Charlotte Hickman" autocomplete="name">
+      </div>
+      <div class="fg"><input class="fi" type="email" placeholder="E-mailadres" value="DLG..."></div>
+      <div class="fg">
+        <label class="fl">Mobiel nummer <span class="req-mark">*</span></label>
+        <div class="ph-row"><select class="flag-sel" name="country-code" autocomplete="tel-country-code"><option value="+31">🇳🇱 +31</option><option value="+44">🇬🇧 +44</option><option value="+49">🇩🇪 +49</option><option value="+33">🇫🇷 +33</option><option value="+32">🇧🇪 +32</option><option value="+353">🇮🇪 +353</option><option value="+34">🇪🇸 +34</option><option value="+39">🇮🇹 +39</option></select><input class="phone-fi" type="tel" placeholder="Mobiel nummer" value="06 12345678" autocomplete="tel"></div>
+      </div>
+      <div class="fg">
+        <label class="fl">Postcode <span class="opt-lbl">(optioneel)</span></label>
+        <div class="pc-row"><input class="pc-fi" id="nl-ad-pc" type="text" placeholder="Postcode" autocomplete="postal-code"><button class="pc-btn" onclick="pcSearch('nl-ad-pc','nl-ad-addr','nl')">Zoeken</button></div>
+        <div id="nl-ad-addr" style="display:none;margin-top:6px;font-size:12px;color:#232323;border:1px solid #c2c2c5;border-radius:6px;padding:8px 10px;background:#fafafa;line-height:1.6"></div>
+      </div>
+
+      <div class="field-hd" style="margin-bottom:5px">Leeftijden reizigers <span class="opt-lbl">(optioneel)</span></div>
+      <div class="trav-row"><input class="age-fi" type="text" placeholder="Leeft." value="38"><span style="font-size:17px;color:#444">👤</span><input class="age-fi" type="text" placeholder="Leeft." value="35"><span style="font-size:17px;color:#444">👤</span></div>
+      <div style="margin-bottom:10px"><span class="add-trav">⊕ Reiziger +</span></div>
+
+      <div class="field-hd">Heenvlucht Eindhoven Airport EIN <span class="req-mark">*</span></div>
+      <div style="font-size:11px;color:var(--grey);margin-bottom:4px">Alle vluchten op: 9 feb '26 📅</div>
+      <div class="flight-row" style="margin-bottom:10px"><span style="color:#232323;font-weight:500">Malaga AGP · TRA 456 · 9 feb '26 · 13:30</span><span class="flight-ct" style="color:#347e7a">1 ✓</span></div>
+
+      <div class="field-hd">Terugvlucht <span class="req-mark">*</span></div>
+      <div class="flight-row" style="margin-bottom:3px"><span style="color:#232323;font-weight:500">Eindhoven EIN · TRA 457 · 23 feb '26 · 17:00</span><span class="flight-ct" style="color:#347e7a">1 ✓</span></div>
+      <a class="skip-link" href="#">Weet je het nog niet? Sla over en doe het later gratis.</a>
+
+      <button class="cont-btn" onclick="navigate('nl','justbooked')">Doorgaan</button>
+      <div class="comms">Je <a href="#">communicatievoorkeuren</a> zijn ingesteld. Je kunt ze op elk moment in je account wijzigen.</div>
+    </div>
+    </div>
+  </div></div>
+</div>
+
+<script>
+// ── DVLA mock lookup ──────────────────────────────────────────────
+const dvlaDB = {
+  'GL15BOU':  {make:'Volkswagen', model:'Golf',    colour:'Silver'},
+  'AB12CDE':  {make:'Ford',       model:'Focus',   colour:'Blue'},
+  'XY21ZZZ':  {make:'Toyota',     model:'Yaris',   colour:'Red'},
+};
+function dvlaLookup(input, prefix) {
+  const val = input.value.toUpperCase().replace(/\s/g,'');
+  const car = dvlaDB[val];
+  const panel = document.getElementById(prefix+'-dvla');
+  if (car) {
+    panel.style.display = 'block';
+    document.getElementById(prefix+'-make').textContent   = car.make;
+    document.getElementById(prefix+'-model').textContent  = car.model;
+    document.getElementById(prefix+'-colour').textContent = car.colour;
+  } else {
+    panel.style.display = 'none';
+  }
+}
+// pre-populate Almost Done on load
+dvlaLookup({value:'GL15BOU'}, 'ad');
+
+// ── Prototype navigation ──────────────────────────────────────────
+const stepNames = {
+  uk: {email:'Email',basket:'Add to Basket',checkout:'Express Checkout',done:'Almost Done',justbooked:'Just Booked',confirmed:'Booking Confirmed'},
+  nl: {email:'E-mail',basket:'Winkelwagen',checkout:'Afrekenen',done:'Bijna klaar',justbooked:'Zojuist geboekt',confirmed:'Boeking bevestigd'}
+};
+let curMarket = 'uk';
+let navHistory = [];
+let flowType = 'express'; // 'express' | 'basket'
+let jbReturnMarket = null; // set when arriving at justbooked via Edit booking
+let jbReturnStep = null;
+let jbConfirmed = false; // true after actual payment
+
+function setJBState(market, confirmed) {
+  const headings = {uk: {true:'Your Bookings 📋', false:'Your Basket 🛒'}, nl: {true:'Mijn boekingen 📋', false:'Jouw winkelmandje 🛒'}};
+  const badgeTexts = {uk: {true:'Booking confirmed · Ref: HONYGW', false:'Not paid yet · Pay to confirm your trip'}, nl: {true:'Boeking bevestigd · Ref: HONYGW', false:'Nog niet betaald · Betaal om je boeking te bevestigen'}};
+  const hEl = document.getElementById(market + '-jb-heading');
+  const bEl = document.getElementById(market + '-jb-badge');
+  const biEl = document.getElementById(market + '-jb-badge-icon');
+  const btEl = document.getElementById(market + '-jb-badge-text');
+  const stories = document.getElementById(market + '-jb-stories');
+  if (hEl) hEl.textContent = headings[market][confirmed];
+  if (bEl) { bEl.style.background = confirmed ? '#e8f5e9' : '#fff8e1'; bEl.style.borderBottom = confirmed ? '' : '1px solid #ffe082'; }
+  if (biEl) biEl.textContent = confirmed ? '✅' : '⏳';
+  if (btEl) { btEl.textContent = badgeTexts[market][confirmed]; btEl.style.color = confirmed ? '#2e7d32' : '#e65100'; }
+  if (stories) stories.style.display = confirmed ? '' : 'none';
+}
+
+function pay(market) {
+  const cta = document.getElementById(market + '-cta');
+  const orig = cta.innerHTML;
+  cta.innerHTML = '⏳ Processing…';
+  cta.style.opacity = '0.7';
+  cta.style.pointerEvents = 'none';
+  setTimeout(() => {
+    cta.innerHTML = orig;
+    cta.style.opacity = '';
+    cta.style.pointerEvents = '';
+    navigate(market, flowType === 'basket' ? 'justbooked' : 'done');
+  }, 1800);
+}
+
+function navigate(market, step) {
+  document.querySelectorAll('.col').forEach(c => c.style.display = 'none');
+  document.getElementById('col-' + market + '-' + step).style.display = '';
+  if (market !== curMarket || step !== (navHistory.length ? navHistory[navHistory.length-1].step : null)) {
+    navHistory.push({market: curMarket, step: (navHistory.length === 0 ? 'email' : step)});
+  }
+  curMarket = market;
+  document.getElementById('btn-back').style.visibility = navHistory.length > 1 ? 'visible' : 'hidden';
+  document.getElementById('step-lbl').textContent = stepNames[market][step];
+  document.getElementById('btn-uk').classList.toggle('active', market === 'uk');
+  document.getElementById('btn-nl').classList.toggle('active', market === 'nl');
+  // Show return-to-checkout banner on justbooked when arriving from edit-booking
+  if (step === 'justbooked') {
+    const isPrePayment = !!jbReturnStep;
+    const banner = document.getElementById(market + '-jb-return');
+    if (banner) {
+      if (isPrePayment) {
+        const labels = {basket: {uk:'Back to checkout', nl:'Terug naar afrekenen'}, checkout: {uk:'Back to checkout', nl:'Terug naar afrekenen'}};
+        banner.querySelector('.jb-return-lbl').textContent = (labels[jbReturnStep] || {})[market] || 'Back to checkout';
+        banner.style.display = 'flex';
+      } else {
+        banner.style.display = 'none';
+      }
+    }
+    setJBState(market, !isPrePayment);
+    // reset after use
+    jbReturnMarket = null; jbReturnStep = null;
+  }
+  window.scrollTo(0,0);
+}
+
+function setMarket(market) {
+  const stepEl = document.getElementById('step-lbl').textContent;
+  // find current step by matching stepNames
+  let curStep = 'email';
+  for (const [k,v] of Object.entries(stepNames[curMarket])) { if (v === stepEl) { curStep = k; break; } }
+  navHistory = [];
+  navigate(market, curStep);
+}
+
+function goBack() {
+  if (navHistory.length > 1) {
+    navHistory.pop();
+    const prev = navHistory[navHistory.length-1];
+    document.querySelectorAll('.col').forEach(c => c.style.display = 'none');
+    document.getElementById('col-' + prev.market + '-' + prev.step).style.display = '';
+    curMarket = prev.market;
+    document.getElementById('btn-back').style.visibility = navHistory.length > 1 ? 'visible' : 'hidden';
+    document.getElementById('step-lbl').textContent = stepNames[prev.market][prev.step];
+    document.getElementById('btn-uk').classList.toggle('active', prev.market === 'uk');
+    document.getElementById('btn-nl').classList.toggle('active', prev.market === 'nl');
+    window.scrollTo(0,0);
+  }
+}
+
+// Initialise on load
+navigate('uk', 'email');
+navHistory = [{market:'uk', step:'email'}];
+document.getElementById('btn-back').style.visibility = 'hidden';
+
+// ── Info icon toggle ─────────────────────────────────────────────
+function toggleInfo(prefix) {
+  const el = document.getElementById(prefix+'-info-detail');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ── UK payment switcher ───────────────────────────────────────────
+// ── Postcode lookup mock ──────────────────────────────────────────
+function pcSearch(inputId, resultId, lang) {
+  const pc = (document.getElementById(inputId).value || '').trim().toUpperCase();
+  const el = document.getElementById(resultId);
+  if (!pc) { el.style.display='none'; return; }
+  const ukAddrs = [
+    '12 Holiday Lane<br>Canterbury<br>Kent CT1 9ST',
+    '7 Airport Road<br>Gatwick<br>West Sussex RH6 0PH',
+    '43 Maple Close<br>Brighton<br>East Sussex BN1 3XQ'
+  ];
+  const nlAddrs = [
+    'Bloemenstraat 12<br>5611 AE Eindhoven<br>Noord-Brabant',
+    'Kerkstraat 45<br>1011 LG Amsterdam<br>Noord-Holland',
+    'Stationsplein 8<br>3013 AK Rotterdam<br>Zuid-Holland'
+  ];
+  const list = lang === 'nl' ? nlAddrs : ukAddrs;
+  const addr = list[Math.floor(Math.random() * list.length)];
+  el.innerHTML = (lang === 'nl' ? '📍 ' : '📍 ') + addr;
+  el.style.display = 'block';
+}
+// ── Add-on price tracking ─────────────────────────────────────────
+let ukBase = 98.10, nlBase = 95.00;
+let ukTotal = ukBase, nlTotal = nlBase;
+let ukActiveMethod = 'card', nlActiveMethod = 'ideal';
+
+function updateUKTotal() {
+  let extra = 0;
+  ['a1','a2','a3','a4','a5'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.checked) extra += parseFloat(el.dataset.price || 0);
+  });
+  ukTotal = Math.round((ukBase + extra) * 100) / 100;
+  const fmt = '£' + ukTotal.toFixed(2);
+  const basketCta = document.getElementById('uk-basket-cta');
+  if (basketCta) basketCta.textContent = 'Continue to Payment · ' + fmt;
+  selUK(ukActiveMethod);
+}
+
+function updateNLTotal() {
+  let extra = 0;
+  ['n1','n2'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.checked) extra += parseFloat(el.dataset.price || 0);
+  });
+  nlTotal = Math.round((nlBase + extra) * 100) / 100;
+  const fmt = '€' + nlTotal.toFixed(2).replace('.',',');
+  const basketCta = document.getElementById('nl-basket-cta');
+  if (basketCta) basketCta.textContent = 'Doorgaan naar betaling · ' + fmt;
+  selNL(nlActiveMethod);
+}
+
+const ukM = ['card','apple','paypal','paylater'];
+function selUK(m) {
+  ukActiveMethod = m;
+  ukM.forEach(x => {
+    document.getElementById('uk-'+x).className = 'pay-btn';
+  });
+  document.getElementById('uk-'+m).classList.add('sel-'+m);
+  document.getElementById('uk-cpanel').style.display = m==='card' ? 'block' : 'none';
+  const cta = document.getElementById('uk-cta');
+  const fmt = '£' + ukTotal.toFixed(2);
+  if (m==='card') {
+    cta.className='cta cta-pur'; cta.innerHTML='🔒 Pay ' + fmt;
+  } else if (m==='apple') {
+    cta.className='cta cta-apple'; cta.innerHTML=' Pay · ' + fmt;
+  } else if (m==='paypal') {
+    cta.className='cta cta-paypal'; cta.innerHTML='<span style="font-weight:700;color:#003087">Pay</span><span style="font-weight:700;color:#009cde">Pal</span> · ' + fmt;
+  } else if (m==='paylater') {
+    cta.className='cta cta-pur'; cta.innerHTML='🔒 Book Now · Pay Later';
+  }
+}
+
+// ── NL payment switcher ───────────────────────────────────────────
+const nlM = ['ideal','card','paypal','bancontact','apple','paylater','sepa'];
+function selNL(m) {
+  nlActiveMethod = m;
+  nlM.forEach(x => {
+    document.getElementById('nl-'+x).className = 'pay-btn';
+  });
+  document.getElementById('nl-'+m).classList.add('sel-'+m);
+  const cpanel = document.getElementById('nl-cpanel');
+  const cta    = document.getElementById('nl-cta');
+  cpanel.style.display = 'none';
+  const fmt = '€' + nlTotal.toFixed(2).replace('.',',');
+  if (m==='ideal') {
+    cta.className='cta cta-ideal'; cta.innerHTML='🔒 Betaal met iDEAL · ' + fmt;
+  } else if (m==='card') {
+    cpanel.style.display='block';
+    cta.className='cta cta-pur'; cta.innerHTML='🔒 Betaal ' + fmt;
+  } else if (m==='paypal') {
+    cta.className='cta cta-paypal'; cta.innerHTML='<span style="color:#003087;font-weight:700">Pay</span><span style="color:#009cde;font-weight:700">Pal</span> · ' + fmt;
+  } else if (m==='bancontact') {
+    cta.className='cta cta-bancontact'; cta.innerHTML='🔒 Betaal met Bancontact · ' + fmt;
+  } else if (m==='apple') {
+    cta.className='cta cta-apple'; cta.innerHTML=' Pay · ' + fmt;
+  } else if (m==='paylater') {
+    cta.className='cta cta-pur'; cta.innerHTML='🔒 Boek nu · Later betalen';
+  } else if (m==='sepa') {
+    cta.className='cta cta-pur'; cta.innerHTML='🔒 Betaal via SEPA · ' + fmt;
+  }
+}
+</script>
+
+<!-- ══ SCREEN 9: JUST BOOKED (UK) ══ -->
+<div class="col" id="col-uk-justbooked" style="display:none">
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>9:41</span><div class="sb-r">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="white"><rect x="0" y="2.5" width="2.5" height="8.5" rx=".5"/><rect x="4" y="1.5" width="2.5" height="9.5" rx=".5"/><rect x="8" y="0" width="2.5" height="11" rx=".5"/><rect x="12" y="0" width="2.5" height="11" rx=".5" opacity=".35"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="white"><path d="M7.5 2.2C5.3 2.2 3.2 3.1 1.7 4.6L0 3C1.9 1.1 4.6 0 7.5 0s5.6 1.1 7.5 3L13.3 4.6C11.8 3.1 9.7 2.2 7.5 2.2z"/><path d="M7.5 5.1c-1.4 0-2.6.6-3.5 1.4L2.2 5C3.5 3.7 5.4 3 7.5 3s4 .7 5.3 2l-1.8 1.5C10.1 5.7 8.9 5.1 7.5 5.1z"/><circle cx="7.5" cy="9" r="2"/></svg>
+      <svg width="23" height="11" viewBox="0 0 23 11"><rect x="0" y=".5" width="20" height="10" rx="2" stroke="white" stroke-width="1" fill="none"/><rect x="1" y="1.5" width="16" height="8" rx="1" fill="white"/><rect x="21" y="3.5" width="2" height="4" rx="1" fill="white" opacity=".4"/></svg>
+    </div></div>
+    <div class="nav"><div class="logo"><span class="h">holiday</span><span class="e">extras</span></div>
+      <div class="nav-r">
+        <div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>My Bookings</span></div>
+        <div class="avatar">CH</div>
+      </div>
+    </div>
+    <!-- Return to checkout banner (shown only when arriving from Edit booking) -->
+    <div id="uk-jb-return" style="display:none;background:#ede6f7;padding:10px 13px;align-items:center;gap:8px;border-bottom:1px solid #d5c8ef;cursor:pointer" onclick="goBack()">
+      <span style="font-size:16px;color:#542e91">‹</span>
+      <span class="jb-return-lbl" style="font-size:12px;font-weight:700;color:#542e91">Back to checkout</span>
+    </div>
+    <div class="scroll-body">
+    <div style="padding:12px 13px 0">
+      <div id="uk-jb-heading" style="font-size:19px;font-weight:800;color:#232323;margin-bottom:10px">Your Bookings 📋</div>
+
+      <!-- Confirmed booking card -->
+      <div style="border:1.5px solid #a5d6a7;border-radius:10px;overflow:hidden;margin-bottom:14px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)">
+        <div id="uk-jb-badge" style="background:#e8f5e9;padding:7px 12px;display:flex;align-items:center;gap:6px">
+          <span id="uk-jb-badge-icon" style="font-size:13px">✅</span>
+          <span id="uk-jb-badge-text" style="font-size:11px;font-weight:700;color:#2e7d32">Booking confirmed · Ref: HONYGW</span>
+        </div>
+        <div style="padding:10px 12px;display:flex;gap:10px;align-items:flex-start">
+          <div style="width:52px;height:52px;border-radius:6px;flex-shrink:0;background:#3d0a5e;display:flex;align-items:center;justify-content:center">
+            <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:7px;color:#fff;text-align:center;line-height:1.3"><span style="color:#fce400">purple</span>parking<br><span style="font-size:5px;opacity:.8">MEET &amp; GREET</span></div>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13px;font-weight:700;color:#232323">Purple Parking Meet &amp; Greet</div>
+            <div style="font-size:11px;color:#737373">Gatwick North Terminal</div>
+            <div style="font-size:11px;color:#444;margin-top:4px;line-height:1.6"><strong>From:</strong> Mon 9 Feb '26 at 1:00pm<br><strong>To:</strong> Mon 23 Feb '26 at 11:00pm</div>
+          </div>
+          <div style="font-size:14px;font-weight:700;color:#232323;white-space:nowrap">£98.10</div>
+        </div>
+        <div style="padding:0 12px 10px;display:flex;gap:6px">
+          <span style="font-size:10px;color:#737373">✈️ Gatwick</span>
+          <span style="font-size:10px;color:#c2c2c5">·</span>
+          <span style="font-size:10px;color:#737373">🚗 Meet &amp; Greet</span>
+          <span style="font-size:10px;color:#c2c2c5">·</span>
+          <span style="font-size:10px;color:#737373">14 nights</span>
+        </div>
+      </div>
+
+      <!-- Trip Stories -->
+      <div id="uk-jb-stories">
+      <div style="font-size:14px;font-weight:800;color:#232323;margin-bottom:10px">Your Trip Story ✨</div>
+      <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none">
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:58px">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#7b1fa2,#e91e63);padding:2px">
+            <div style="width:100%;height:100%;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#4a0e6e,#c2185b);display:flex;align-items:center;justify-content:center;font-size:18px">🛫</div>
+          </div>
+          <div style="font-size:8px;font-weight:700;color:#232323;text-align:center;line-height:1.3">Depart</div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:58px">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#1565c0,#0288d1);padding:2px">
+            <div style="width:100%;height:100%;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#0d47a1,#01579b);display:flex;align-items:center;justify-content:center;font-size:18px">🏖️</div>
+          </div>
+          <div style="font-size:8px;font-weight:700;color:#232323;text-align:center;line-height:1.3">Beach</div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:58px">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#e65100,#f9a825);padding:2px">
+            <div style="width:100%;height:100%;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#bf360c,#f57f17);display:flex;align-items:center;justify-content:center;font-size:18px">🍽️</div>
+          </div>
+          <div style="font-size:8px;font-weight:700;color:#232323;text-align:center;line-height:1.3">Dining</div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:58px">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#2e7d32,#558b2f);padding:2px">
+            <div style="width:100%;height:100%;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#1b5e20,#33691e);display:flex;align-items:center;justify-content:center;font-size:18px">🌿</div>
+          </div>
+          <div style="font-size:8px;font-weight:700;color:#232323;text-align:center;line-height:1.3">Nature</div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:58px">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#4527a0,#1976d2);padding:2px">
+            <div style="width:100%;height:100%;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#311b92,#1565c0);display:flex;align-items:center;justify-content:center;font-size:18px">🎡</div>
+          </div>
+          <div style="font-size:8px;font-weight:700;color:#232323;text-align:center;line-height:1.3">Activities</div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:58px">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ad1457,#6a1b9a);padding:2px">
+            <div style="width:100%;height:100%;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#880e4f,#4a148c);display:flex;align-items:center;justify-content:center;font-size:18px">🛬</div>
+          </div>
+          <div style="font-size:8px;font-weight:700;color:#232323;text-align:center;line-height:1.3">Return</div>
+        </div>
+      </div>
+
+      </div><!-- end uk-jb-stories -->
+      <!-- Available Extras -->
+      <div style="font-size:14px;font-weight:800;color:#232323;margin-bottom:8px">Available Extras 🛍️</div>
+      <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none">
+        <div style="flex-shrink:0;width:115px;border:1px solid #ededee;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.05)">
+          <div style="height:60px;background:linear-gradient(135deg,#1a237e,#283593);display:flex;align-items:center;justify-content:center;font-size:24px">🛋️</div>
+          <div style="padding:8px 9px"><div style="font-size:10px;font-weight:700;color:#232323;line-height:1.3">Airport Lounge</div><div style="font-size:9px;color:#737373;margin-top:1px">Relax before you fly</div><div style="font-size:10px;color:#542e91;font-weight:700;margin-top:4px">from £22.00</div></div>
+        </div>
+        <div style="flex-shrink:0;width:115px;border:1px solid #ededee;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.05)">
+          <div style="height:60px;background:linear-gradient(135deg,#4a148c,#6a1b9a);display:flex;align-items:center;justify-content:center;font-size:24px">🛡️</div>
+          <div style="padding:8px 9px"><div style="font-size:10px;font-weight:700;color:#232323;line-height:1.3">Travel Insurance</div><div style="font-size:9px;color:#737373;margin-top:1px">Peace of mind cover</div><div style="font-size:10px;color:#542e91;font-weight:700;margin-top:4px">from £8.50</div></div>
+        </div>
+        <div style="flex-shrink:0;width:115px;border:1px solid #ededee;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.05)">
+          <div style="height:60px;background:linear-gradient(135deg,#e65100,#f57c00);display:flex;align-items:center;justify-content:center;font-size:24px">🚌</div>
+          <div style="padding:8px 9px"><div style="font-size:10px;font-weight:700;color:#232323;line-height:1.3">Airport Transfer</div><div style="font-size:9px;color:#737373;margin-top:1px">Door to terminal</div><div style="font-size:10px;color:#542e91;font-weight:700;margin-top:4px">from £12.00</div></div>
+        </div>
+      </div>
+
+      <!-- Explore grid -->
+      <div style="font-size:14px;font-weight:800;color:#232323;margin-bottom:8px">Culture &amp; Hotels, Parking &amp; More</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px">
+        <div style="border-radius:10px;overflow:hidden;border:1px solid #ededee;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+          <div style="height:56px;background:linear-gradient(135deg,#0d47a1,#1565c0);display:flex;align-items:center;justify-content:center;font-size:22px">🏨</div>
+          <div style="padding:7px 9px;font-size:10px;font-weight:700;color:#232323">Airport Hotels</div>
+        </div>
+        <div style="border-radius:10px;overflow:hidden;border:1px solid #ededee;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+          <div style="height:56px;background:linear-gradient(135deg,#1b5e20,#2e7d32);display:flex;align-items:center;justify-content:center;font-size:22px">🎭</div>
+          <div style="padding:7px 9px;font-size:10px;font-weight:700;color:#232323">Things To Do</div>
+        </div>
+        <div style="border-radius:10px;overflow:hidden;border:1px solid #ededee;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+          <div style="height:56px;background:linear-gradient(135deg,#880e4f,#ad1457);display:flex;align-items:center;justify-content:center;font-size:22px">✈️</div>
+          <div style="padding:7px 9px;font-size:10px;font-weight:700;color:#232323">Airport Parking</div>
+        </div>
+        <div style="border-radius:10px;overflow:hidden;border:1px solid #ededee;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+          <div style="height:56px;background:linear-gradient(135deg,#e65100,#bf360c);display:flex;align-items:center;justify-content:center;font-size:22px">🚗</div>
+          <div style="padding:7px 9px;font-size:10px;font-weight:700;color:#232323">Car Hire</div>
+        </div>
+      </div>
+
+      <!-- Safeguard -->
+      <div style="font-size:14px;font-weight:800;color:#232323;margin-bottom:8px">Safeguard Your Trip 🔒</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        <div style="flex:1;border:1px solid #ededee;border-radius:10px;padding:11px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+          <div style="font-size:20px;margin-bottom:5px">🛡️</div>
+          <div style="font-size:10px;font-weight:700;color:#232323">Travel Insurance</div>
+          <div style="font-size:10px;color:#737373;margin-top:2px;line-height:1.4">Cover for the unexpected</div>
+          <div style="font-size:10px;font-weight:700;color:#542e91;margin-top:5px">from £8.50</div>
+        </div>
+        <div style="flex:1;border:1px solid #ededee;border-radius:10px;padding:11px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+          <div style="font-size:20px;margin-bottom:5px">📱</div>
+          <div style="font-size:10px;font-weight:700;color:#232323">Gadget Cover</div>
+          <div style="font-size:10px;color:#737373;margin-top:2px;line-height:1.4">Protect your devices</div>
+          <div style="font-size:10px;font-weight:700;color:#542e91;margin-top:5px">from £3.99</div>
+        </div>
+      </div>
+
+      <!-- Now before you fly -->
+      <div style="font-size:14px;font-weight:800;color:#232323;margin-bottom:8px">Now before you fly… ✈️</div>
+      <div style="background:#ede6f7;border-radius:10px;padding:13px;margin-bottom:14px;display:flex;gap:10px;align-items:center">
+        <div style="font-size:26px">📧</div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#232323">Check your email</div>
+          <div style="font-size:10px;color:#737373;margin-top:2px;line-height:1.4">Your booking confirmation has been sent to paul.constable@holidayextras.com</div>
+        </div>
+      </div>
+
+      <button class="cont-btn" onclick="navigate('uk','email')" style="margin-bottom:16px">Back to Homepage</button>
+    </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══ SCREEN 10: JUST BOOKED (NL) ══ -->
+<div class="col" id="col-nl-justbooked" style="display:none">
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>9:41</span><div class="sb-r">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="white"><rect x="0" y="2.5" width="2.5" height="8.5" rx=".5"/><rect x="4" y="1.5" width="2.5" height="9.5" rx=".5"/><rect x="8" y="0" width="2.5" height="11" rx=".5"/><rect x="12" y="0" width="2.5" height="11" rx=".5" opacity=".35"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="white"><path d="M7.5 2.2C5.3 2.2 3.2 3.1 1.7 4.6L0 3C1.9 1.1 4.6 0 7.5 0s5.6 1.1 7.5 3L13.3 4.6C11.8 3.1 9.7 2.2 7.5 2.2z"/><path d="M7.5 5.1c-1.4 0-2.6.6-3.5 1.4L2.2 5C3.5 3.7 5.4 3 7.5 3s4 .7 5.3 2l-1.8 1.5C10.1 5.7 8.9 5.1 7.5 5.1z"/><circle cx="7.5" cy="9" r="2"/></svg>
+      <svg width="23" height="11" viewBox="0 0 23 11"><rect x="0" y=".5" width="20" height="10" rx="2" stroke="white" stroke-width="1" fill="none"/><rect x="1" y="1.5" width="16" height="8" rx="1" fill="white"/><rect x="21" y="3.5" width="2" height="4" rx="1" fill="white" opacity=".4"/></svg>
+    </div></div>
+    <div class="nav"><div class="logo"><span class="h">holiday</span><span class="e">extras</span></div>
+      <div class="nav-r">
+        <div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Mijn boekingen</span></div>
+        <div class="avatar">CH</div>
+      </div>
+    </div>
+    <!-- Return to checkout banner (shown only when arriving from Edit booking) -->
+    <div id="nl-jb-return" style="display:none;background:#ede6f7;padding:10px 13px;align-items:center;gap:8px;border-bottom:1px solid #d5c8ef;cursor:pointer" onclick="goBack()">
+      <span style="font-size:16px;color:#542e91">‹</span>
+      <span class="jb-return-lbl" style="font-size:12px;font-weight:700;color:#542e91">Terug naar afrekenen</span>
+    </div>
+    <div class="scroll-body">
+    <div style="padding:12px 13px 0">
+      <div id="nl-jb-heading" style="font-size:19px;font-weight:800;color:#232323;margin-bottom:10px">Mijn boekingen 📋</div>
+
+      <!-- Confirmed booking card -->
+      <div style="border:1.5px solid #a5d6a7;border-radius:10px;overflow:hidden;margin-bottom:14px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)">
+        <div id="nl-jb-badge" style="background:#e8f5e9;padding:7px 12px;display:flex;align-items:center;gap:6px">
+          <span id="nl-jb-badge-icon" style="font-size:13px">✅</span>
+          <span id="nl-jb-badge-text" style="font-size:11px;font-weight:700;color:#2e7d32">Boeking bevestigd · Ref: HONYGW</span>
+        </div>
+        <div style="padding:10px 12px;display:flex;gap:10px;align-items:flex-start">
+          <div style="width:52px;height:52px;border-radius:6px;flex-shrink:0;background:#8b1a1a;display:flex;align-items:center;justify-content:center">
+            <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:7px;color:#fff;text-align:center;line-height:1.3">Schippers<br>Stop</div>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13px;font-weight:700;color:#232323">Schippers Stop Eindhoven</div>
+            <div style="font-size:11px;color:#737373">Eindhoven Airport</div>
+            <div style="font-size:11px;color:#444;margin-top:4px;line-height:1.6"><strong>Van:</strong> ma 9 feb '26 om 13:00<br><strong>Tot:</strong> ma 23 feb '26 om 11:00</div>
+          </div>
+          <div style="font-size:14px;font-weight:700;color:#232323;white-space:nowrap">€95,00</div>
+        </div>
+        <div style="padding:0 12px 10px;display:flex;gap:6px">
+          <span style="font-size:10px;color:#737373">✈️ Eindhoven</span>
+          <span style="font-size:10px;color:#c2c2c5">·</span>
+          <span style="font-size:10px;color:#737373">🚗 Parkeren</span>
+          <span style="font-size:10px;color:#c2c2c5">·</span>
+          <span style="font-size:10px;color:#737373">14 nachten</span>
+        </div>
+      </div>
+
+      <!-- Trip Stories -->
+      <div id="nl-jb-stories">
+      <div style="font-size:14px;font-weight:800;color:#232323;margin-bottom:10px">Jouw reisverhaal ✨</div>
+      <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none">
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:58px">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#7b1fa2,#e91e63);padding:2px">
+            <div style="width:100%;height:100%;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#4a0e6e,#c2185b);display:flex;align-items:center;justify-content:center;font-size:18px">🛫</div>
+          </div>
+          <div style="font-size:8px;font-weight:700;color:#232323;text-align:center;line-height:1.3">Vertrek</div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:58px">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#1565c0,#0288d1);padding:2px">
+            <div style="width:100%;height:100%;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#0d47a1,#01579b);display:flex;align-items:center;justify-content:center;font-size:18px">🏖️</div>
+          </div>
+          <div style="font-size:8px;font-weight:700;color:#232323;text-align:center;line-height:1.3">Strand</div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:58px">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#e65100,#f9a825);padding:2px">
+            <div style="width:100%;height:100%;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#bf360c,#f57f17);display:flex;align-items:center;justify-content:center;font-size:18px">🍽️</div>
+          </div>
+          <div style="font-size:8px;font-weight:700;color:#232323;text-align:center;line-height:1.3">Eten</div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:58px">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#2e7d32,#558b2f);padding:2px">
+            <div style="width:100%;height:100%;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#1b5e20,#33691e);display:flex;align-items:center;justify-content:center;font-size:18px">🌿</div>
+          </div>
+          <div style="font-size:8px;font-weight:700;color:#232323;text-align:center;line-height:1.3">Natuur</div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:58px">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#4527a0,#1976d2);padding:2px">
+            <div style="width:100%;height:100%;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#311b92,#1565c0);display:flex;align-items:center;justify-content:center;font-size:18px">🎡</div>
+          </div>
+          <div style="font-size:8px;font-weight:700;color:#232323;text-align:center;line-height:1.3">Activiteiten</div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:58px">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ad1457,#6a1b9a);padding:2px">
+            <div style="width:100%;height:100%;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#880e4f,#4a148c);display:flex;align-items:center;justify-content:center;font-size:18px">🛬</div>
+          </div>
+          <div style="font-size:8px;font-weight:700;color:#232323;text-align:center;line-height:1.3">Terugkomst</div>
+        </div>
+      </div>
+
+      </div><!-- end nl-jb-stories -->
+      <!-- Available Extras -->
+      <div style="font-size:14px;font-weight:800;color:#232323;margin-bottom:8px">Beschikbare extra's 🛍️</div>
+      <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none">
+        <div style="flex-shrink:0;width:115px;border:1px solid #ededee;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.05)">
+          <div style="height:60px;background:linear-gradient(135deg,#1a237e,#283593);display:flex;align-items:center;justify-content:center;font-size:24px">🛋️</div>
+          <div style="padding:8px 9px"><div style="font-size:10px;font-weight:700;color:#232323;line-height:1.3">Vliegveldlounge</div><div style="font-size:9px;color:#737373;margin-top:1px">Ontspan voor vertrek</div><div style="font-size:10px;color:#542e91;font-weight:700;margin-top:4px">v.a. €24,00</div></div>
+        </div>
+        <div style="flex-shrink:0;width:115px;border:1px solid #ededee;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.05)">
+          <div style="height:60px;background:linear-gradient(135deg,#4a148c,#6a1b9a);display:flex;align-items:center;justify-content:center;font-size:24px">🛡️</div>
+          <div style="padding:8px 9px"><div style="font-size:10px;font-weight:700;color:#232323;line-height:1.3">Reisverzekering</div><div style="font-size:9px;color:#737373;margin-top:1px">Gemoedsrust onderweg</div><div style="font-size:10px;color:#542e91;font-weight:700;margin-top:4px">v.a. €9,50</div></div>
+        </div>
+        <div style="flex-shrink:0;width:115px;border:1px solid #ededee;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.05)">
+          <div style="height:60px;background:linear-gradient(135deg,#e65100,#f57c00);display:flex;align-items:center;justify-content:center;font-size:24px">🚌</div>
+          <div style="padding:8px 9px"><div style="font-size:10px;font-weight:700;color:#232323;line-height:1.3">Transfer</div><div style="font-size:9px;color:#737373;margin-top:1px">Deur tot terminal</div><div style="font-size:10px;color:#542e91;font-weight:700;margin-top:4px">v.a. €13,00</div></div>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div style="font-size:14px;font-weight:800;color:#232323;margin-bottom:8px">Cultuur, hotels, parkeren &amp; meer</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px">
+        <div style="border-radius:10px;overflow:hidden;border:1px solid #ededee;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+          <div style="height:56px;background:linear-gradient(135deg,#0d47a1,#1565c0);display:flex;align-items:center;justify-content:center;font-size:22px">🏨</div>
+          <div style="padding:7px 9px;font-size:10px;font-weight:700;color:#232323">Vliegveldhotels</div>
+        </div>
+        <div style="border-radius:10px;overflow:hidden;border:1px solid #ededee;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+          <div style="height:56px;background:linear-gradient(135deg,#1b5e20,#2e7d32);display:flex;align-items:center;justify-content:center;font-size:22px">🎭</div>
+          <div style="padding:7px 9px;font-size:10px;font-weight:700;color:#232323">Activiteiten</div>
+        </div>
+        <div style="border-radius:10px;overflow:hidden;border:1px solid #ededee;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+          <div style="height:56px;background:linear-gradient(135deg,#880e4f,#ad1457);display:flex;align-items:center;justify-content:center;font-size:22px">✈️</div>
+          <div style="padding:7px 9px;font-size:10px;font-weight:700;color:#232323">Parkeren</div>
+        </div>
+        <div style="border-radius:10px;overflow:hidden;border:1px solid #ededee;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+          <div style="height:56px;background:linear-gradient(135deg,#e65100,#bf360c);display:flex;align-items:center;justify-content:center;font-size:22px">🚗</div>
+          <div style="padding:7px 9px;font-size:10px;font-weight:700;color:#232323">Autoverhuur</div>
+        </div>
+      </div>
+
+      <!-- Safeguard -->
+      <div style="font-size:14px;font-weight:800;color:#232323;margin-bottom:8px">Bescherm je reis 🔒</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        <div style="flex:1;border:1px solid #ededee;border-radius:10px;padding:11px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+          <div style="font-size:20px;margin-bottom:5px">🛡️</div>
+          <div style="font-size:10px;font-weight:700;color:#232323">Reisverzekering</div>
+          <div style="font-size:10px;color:#737373;margin-top:2px;line-height:1.4">Dekking bij onverwachte gebeurtenissen</div>
+          <div style="font-size:10px;font-weight:700;color:#542e91;margin-top:4px">v.a. €9,50</div>
+        </div>
+        <div style="flex:1;border:1px solid #ededee;border-radius:8px;padding:10px;background:#fff">
+          <div style="font-size:18px;margin-bottom:4px">📱</div>
+          <div style="font-size:10px;font-weight:700;color:#232323">Gadgetverzekering</div>
+          <div style="font-size:10px;color:#737373;margin-top:2px;line-height:1.4">Bescherm je apparaten</div>
+          <div style="font-size:10px;font-weight:700;color:#542e91;margin-top:4px">v.a. €4,50</div>
+        </div>
+      </div>
+
+      <!-- Before you fly -->
+      <div style="font-size:14px;font-weight:800;color:#232323;margin-bottom:8px">Voor je vlucht… ✈️</div>
+      <div style="background:#ede6f7;border-radius:8px;padding:12px;margin-bottom:14px;display:flex;gap:10px;align-items:center">
+        <div style="font-size:24px">📧</div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#232323">Controleer je e-mail</div>
+          <div style="font-size:10px;color:#737373;margin-top:2px;line-height:1.4">Je bevestiging is verstuurd naar paul.constable@holidayextras.com</div>
+        </div>
+      </div>
+
+      <button class="cont-btn" onclick="navigate('nl','email')" style="margin-bottom:16px">Terug naar homepage</button>
+    </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══ SCREEN 11: BOOKING CONFIRMED (UK) ══ -->
+<div class="col" id="col-uk-confirmed" style="display:none">
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>9:41</span><div class="sb-r">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="white"><rect x="0" y="2.5" width="2.5" height="8.5" rx=".5"/><rect x="4" y="1.5" width="2.5" height="9.5" rx=".5"/><rect x="8" y="0" width="2.5" height="11" rx=".5"/><rect x="12" y="0" width="2.5" height="11" rx=".5" opacity=".35"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="white"><path d="M7.5 2.2C5.3 2.2 3.2 3.1 1.7 4.6L0 3C1.9 1.1 4.6 0 7.5 0s5.6 1.1 7.5 3L13.3 4.6C11.8 3.1 9.7 2.2 7.5 2.2z"/><path d="M7.5 5.1c-1.4 0-2.6.6-3.5 1.4L2.2 5C3.5 3.7 5.4 3 7.5 3s4 .7 5.3 2l-1.8 1.5C10.1 5.7 8.9 5.1 7.5 5.1z"/><circle cx="7.5" cy="9" r="2"/></svg>
+      <svg width="23" height="11" viewBox="0 0 23 11"><rect x="0" y=".5" width="20" height="10" rx="2" stroke="white" stroke-width="1" fill="none"/><rect x="1" y="1.5" width="16" height="8" rx="1" fill="white"/><rect x="21" y="3.5" width="2" height="4" rx="1" fill="white" opacity=".4"/></svg>
+    </div></div>
+    <div class="nav"><div class="logo"><span class="h">holiday</span><span class="e">extras</span></div><div class="nav-r"><div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="9" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg><span>Support</span></div></div></div>
+    <div class="scroll-body">
+    <div style="padding:24px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
+      <div style="width:64px;height:64px;border-radius:50%;background:#e8f5e9;display:flex;align-items:center;justify-content:center;font-size:30px">✅</div>
+      <div style="font-size:22px;font-weight:800;color:#232323">Booking Confirmed!</div>
+      <div style="font-size:13px;color:#737373;line-height:1.6">Your booking is confirmed.<br>Booking ref: <strong style="color:#232323">HONYGW</strong></div>
+      <div style="background:#f7f7f7;border-radius:8px;padding:14px 16px;width:100%;text-align:left">
+        <div style="font-size:12px;color:#737373;margin-bottom:4px">Purple Parking Meet &amp; Greet</div>
+        <div style="font-size:13px;font-weight:700;color:#232323">Gatwick North Terminal</div>
+        <div style="font-size:12px;color:#444;margin-top:6px;line-height:1.65"><strong>From:</strong> Mon 9 Feb '26 at 1:00pm<br><strong>To:</strong> Mon 23 Feb '26 at 11:00pm</div>
+        <div style="font-size:14px;font-weight:700;color:#542e91;margin-top:8px">£98.10 paid</div>
+      </div>
+      <div style="font-size:12px;color:#737373;line-height:1.6">A confirmation email has been sent to<br><strong style="color:#232323">paul.constable@holidayextras.com</strong></div>
+      <button class="cont-btn" style="margin-top:8px" onclick="navigate('uk','email')">Return to Homepage</button>
+    </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══ SCREEN 10: BOOKING CONFIRMED (NL) ══ -->
+<div class="col" id="col-nl-confirmed" style="display:none">
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>9:41</span><div class="sb-r">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="white"><rect x="0" y="2.5" width="2.5" height="8.5" rx=".5"/><rect x="4" y="1.5" width="2.5" height="9.5" rx=".5"/><rect x="8" y="0" width="2.5" height="11" rx=".5"/><rect x="12" y="0" width="2.5" height="11" rx=".5" opacity=".35"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="white"><path d="M7.5 2.2C5.3 2.2 3.2 3.1 1.7 4.6L0 3C1.9 1.1 4.6 0 7.5 0s5.6 1.1 7.5 3L13.3 4.6C11.8 3.1 9.7 2.2 7.5 2.2z"/><path d="M7.5 5.1c-1.4 0-2.6.6-3.5 1.4L2.2 5C3.5 3.7 5.4 3 7.5 3s4 .7 5.3 2l-1.8 1.5C10.1 5.7 8.9 5.1 7.5 5.1z"/><circle cx="7.5" cy="9" r="2"/></svg>
+      <svg width="23" height="11" viewBox="0 0 23 11"><rect x="0" y=".5" width="20" height="10" rx="2" stroke="white" stroke-width="1" fill="none"/><rect x="1" y="1.5" width="16" height="8" rx="1" fill="white"/><rect x="21" y="3.5" width="2" height="4" rx="1" fill="white" opacity=".4"/></svg>
+    </div></div>
+    <div class="nav"><div class="logo"><span class="h">holiday</span><span class="e">extras</span></div><div class="nav-r"><div class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="9" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg><span>Ondersteuning</span></div></div></div>
+    <div class="scroll-body">
+    <div style="padding:24px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
+      <div style="width:64px;height:64px;border-radius:50%;background:#e8f5e9;display:flex;align-items:center;justify-content:center;font-size:30px">✅</div>
+      <div style="font-size:22px;font-weight:800;color:#232323">Boeking bevestigd!</div>
+      <div style="font-size:13px;color:#737373;line-height:1.6">Je boeking is bevestigd.<br>Boekingsnummer: <strong style="color:#232323">HONYGW</strong></div>
+      <div style="background:#f7f7f7;border-radius:8px;padding:14px 16px;width:100%;text-align:left">
+        <div style="font-size:12px;color:#737373;margin-bottom:4px">Schippers Stop Eindhoven</div>
+        <div style="font-size:13px;font-weight:700;color:#232323">Eindhoven Airport</div>
+        <div style="font-size:12px;color:#444;margin-top:6px;line-height:1.65"><strong>Van:</strong> ma 9 feb '26 om 13:00<br><strong>Tot:</strong> ma 23 feb '26 om 11:00</div>
+        <div style="font-size:14px;font-weight:700;color:#542e91;margin-top:8px">€95,00 betaald</div>
+      </div>
+      <div style="font-size:12px;color:#737373;line-height:1.6">Een bevestigingsmail is verstuurd naar<br><strong style="color:#232323">paul.constable@holidayextras.com</strong></div>
+      <button class="cont-btn" style="margin-top:8px" onclick="navigate('nl','email')">Terug naar homepage</button>
+    </div>
+    </div>
+  </div></div>
+</div>
+
+</body>
+</html>
