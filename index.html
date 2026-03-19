@@ -106,6 +106,9 @@ body{background:#0f0f1a;font-family:'Nunito',Arial,sans-serif;display:flex;flex-
 .mini{flex:1;min-width:0;width:0;border:1px solid var(--grey-2);border-radius:var(--rsm);padding:9px;font-size:12px;color:#232323;text-align:center;outline:none;font-family:'Roboto',sans-serif;background:#fff}
 .mini::placeholder{color:#bbb}
 .mini:focus{border-color:#542e91}
+.inp-full{width:100%;border:1px solid var(--grey-2);border-radius:var(--r);padding:10px 11px;font-size:13px;color:#232323;font-family:'Roboto',sans-serif;background:#fff;outline:none}
+.inp-full::placeholder{color:#bbb}
+.inp-full:focus{border-color:#542e91}
 .acc-row{display:flex;align-items:center;gap:4px}
 .acc-lbl{font-size:10px;color:var(--grey)}
 .cchip{border:1px solid var(--grey-2);border-radius:3px;padding:1px 5px;font-size:9px;font-weight:700}
@@ -510,9 +513,17 @@ body{background:#0f0f1a;font-family:'Nunito',Arial,sans-serif;display:flex;flex-
         <div class="pay-btn sel-ideal" id="nl-ideal" onclick="selNL('ideal')">
           <svg width="36" height="26" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#cc0077" d="M.975 2.61v18.782h11.411c6.89 0 10.64-3.21 10.64-9.415 0-6.377-4.064-9.367-10.64-9.367H.975zm11.411-.975C22.491 1.635 24 8.115 24 11.977c0 6.7-4.124 10.39-11.614 10.39H0V1.635h12.386z M2.506 13.357h3.653v6.503H2.506z M6.602 10.082a2.27 2.27 0 1 1-4.54 0 2.27 2.27 0 0 1 4.54 0m1.396-1.057v2.12h.65c.45 0 .867-.13.867-1.077 0-.924-.463-1.043-.867-1.043h-.65zm10.85-1.054h1.053v3.174h1.56c-.428-5.758-4.958-7.002-9.074-7.002H7.999v3.83h.65c1.183 0 1.92.803 1.92 2.095 0 1.333-.719 2.129-1.92 2.129h-.65v7.665h4.388c6.692 0 9.021-3.107 9.103-7.665h-2.64V7.97zm-2.93 2.358h.76l-.348-1.195h-.063l-.35 1.195zm-1.643 1.87l1.274-4.228h1.497l1.274 4.227h-1.095l-.239-.818H15.61l-.24.818h-1.095zm-.505-1.054v1.052h-2.603V7.973h2.519v1.052h-1.467v.49h1.387v1.05H12.22v.58h1.55z"/></svg>
         </div>
+        <!-- SEPA (position 2) -->
+        <div class="pay-btn" id="nl-sepa" onclick="selNL('sepa')">
+          <svg width="40" height="22" viewBox="0 0 60 32" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="32" rx="4" fill="#fff"/><rect x="2" y="2" width="56" height="28" rx="3" fill="#005a9e"/><text x="30" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#fff" letter-spacing="1">S€PA</text><text x="30" y="24" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.5" fill="#fff" letter-spacing=".5">SEPA</text></svg>
+        </div>
         <!-- Card -->
         <div class="pay-btn" id="nl-card" onclick="selNL('card')">
           <svg width="32" height="22" viewBox="0 0 32 22"><rect width="32" height="22" rx="4" fill="#1a1f71"/><rect y="6" width="32" height="6" fill="rgba(255,255,255,.25)"/><rect x="3" y="15" width="10" height="4" rx="1" fill="#fce400"/></svg>
+        </div>
+        <!-- Apple Pay -->
+        <div class="pay-btn" id="nl-apple" onclick="selNL('apple')" style="background:#000;border-color:#000">
+          <svg width="100%" height="100%" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="fill:#fff;max-height:38px"><path d="M2.15 4.318a42.16 42.16 0 0 0-.454.003c-.15.005-.303.013-.452.04a1.44 1.44 0 0 0-1.06.772c-.07.138-.114.278-.14.43-.028.148-.037.3-.04.45A10.2 10.2 0 0 0 0 6.222v11.557c0 .07.002.138.003.207.004.15.013.303.04.452.027.15.072.291.142.429a1.436 1.436 0 0 0 .63.63c.138.07.278.115.43.142.148.027.3.036.45.04l.208.003h20.194l.207-.003c.15-.004.303-.013.452-.04.15-.027.291-.071.428-.141a1.432 1.432 0 0 0 .631-.631c.07-.138.115-.278.141-.43.027-.148.036-.3.04-.45.002-.07.003-.138.003-.208l.001-.246V6.221c0-.07-.002-.138-.004-.207a2.995 2.995 0 0 0-.04-.452 1.446 1.446 0 0 0-1.2-1.201 3.022 3.022 0 0 0-.452-.04 10.448 10.448 0 0 0-.453-.003zm0 .512h19.942c.066 0 .131.002.197.003.115.004.25.01.375.032.109.02.2.05.287.094a.927.927 0 0 1 .407.407.997.997 0 0 1 .094.288c.022.123.028.258.031.374.002.065.003.13.003.197v11.552c0 .065 0 .13-.003.196-.003.115-.009.25-.032.375a.927.927 0 0 1-.5.693 1.002 1.002 0 0 1-.286.094 2.598 2.598 0 0 1-.373.032l-.2.003H1.906c-.066 0-.133-.002-.196-.003a2.61 2.61 0 0 1-.375-.032c-.109-.02-.2-.05-.288-.094a.918.918 0 0 1-.406-.407 1.006 1.006 0 0 1-.094-.288 2.531 2.531 0 0 1-.032-.373 9.588 9.588 0 0 1-.002-.197V6.224c0-.065 0-.131.002-.197.004-.114.01-.248.032-.375.02-.108.05-.199.094-.287a.925.925 0 0 1 .407-.406 1.03 1.03 0 0 1 .287-.094c.125-.022.26-.029.375-.032.065-.002.131-.002.196-.003zm4.71 3.7c-.3.016-.668.199-.88.456-.191.22-.36.58-.316.918.338.03.675-.169.888-.418.205-.258.345-.603.308-.955zm2.207.42v5.493h.852v-1.877h1.18c1.078 0 1.835-.739 1.835-1.812 0-1.07-.742-1.805-1.808-1.805zm.852.719h.982c.739 0 1.161.396 1.161 1.089 0 .692-.422 1.092-1.164 1.092h-.979zm-3.154.3c-.45.01-.83.28-1.05.28-.235 0-.593-.264-.981-.257a1.446 1.446 0 0 0-1.23.747c-.527.908-.139 2.255.374 2.995.249.366.549.769.944.754.373-.014.52-.242.973-.242.454 0 .586.242.98.235.41-.007.667-.366.915-.733.286-.417.403-.82.41-.841-.007-.008-.79-.308-.797-1.209-.008-.754.615-1.113.644-1.135-.352-.52-.9-.578-1.09-.593a1.123 1.123 0 0 0-.092-.002zm8.204.397c-.99 0-1.606.533-1.652 1.256h.777c.072-.358.369-.586.845-.586.502 0 .803.266.803.711v.309l-1.097.064c-.951.054-1.488.484-1.488 1.184 0 .72.548 1.207 1.332 1.207.526 0 1.032-.281 1.264-.727h.019v.659h.788v-2.76c0-.803-.62-1.317-1.591-1.317zm1.94.072l1.446 4.009c0 .003-.073.24-.073.247-.125.41-.33.571-.711.571-.069 0-.206 0-.267-.015v.666c.06.011.267.019.335.019.83 0 1.226-.312 1.568-1.283l1.5-4.214h-.868l-1.012 3.259h-.015l-1.013-3.26zm-1.167 2.189v.316c0 .521-.45.917-1.024.917-.442 0-.731-.228-.731-.579 0-.342.278-.56.769-.593z"/></svg>
         </div>
         <!-- PayPal -->
         <div class="pay-btn" id="nl-paypal" onclick="selNL('paypal')">
@@ -522,21 +533,17 @@ body{background:#0f0f1a;font-family:'Nunito',Arial,sans-serif;display:flex;flex-
         <div class="pay-btn" id="nl-bancontact" onclick="selNL('bancontact')">
           <svg width="36" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#005498" d="M21.385 9.768h-7.074l-4.293 5.022H1.557L3.84 12.1H1.122C.505 12.1 0 12.616 0 13.25v2.428c0 .633.505 1.15 1.122 1.15h12.933c.617 0 1.46-.384 1.874-.854l1.956-2.225 3.469-3.946.031-.035zm-1.123 1.279l-.751.855.75-.855zm2.616-3.875H9.982c-.617 0-1.462.384-1.876.853l-5.49 6.208h7.047l4.368-5.02h8.424l-2.263 2.689h2.686c.617 0 1.122-.518 1.122-1.151V8.323c0-.633-.505-1.15-1.122-1.15zm-1.87 3.024l-.374.427-.1.114.474-.54z"/></svg>
         </div>
-        <!-- Apple Pay -->
-        <div class="pay-btn" id="nl-apple" onclick="selNL('apple')" style="background:#000;border-color:#000">
-          <svg width="100%" height="100%" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="fill:#fff;max-height:38px"><path d="M2.15 4.318a42.16 42.16 0 0 0-.454.003c-.15.005-.303.013-.452.04a1.44 1.44 0 0 0-1.06.772c-.07.138-.114.278-.14.43-.028.148-.037.3-.04.45A10.2 10.2 0 0 0 0 6.222v11.557c0 .07.002.138.003.207.004.15.013.303.04.452.027.15.072.291.142.429a1.436 1.436 0 0 0 .63.63c.138.07.278.115.43.142.148.027.3.036.45.04l.208.003h20.194l.207-.003c.15-.004.303-.013.452-.04.15-.027.291-.071.428-.141a1.432 1.432 0 0 0 .631-.631c.07-.138.115-.278.141-.43.027-.148.036-.3.04-.45.002-.07.003-.138.003-.208l.001-.246V6.221c0-.07-.002-.138-.004-.207a2.995 2.995 0 0 0-.04-.452 1.446 1.446 0 0 0-1.2-1.201 3.022 3.022 0 0 0-.452-.04 10.448 10.448 0 0 0-.453-.003zm0 .512h19.942c.066 0 .131.002.197.003.115.004.25.01.375.032.109.02.2.05.287.094a.927.927 0 0 1 .407.407.997.997 0 0 1 .094.288c.022.123.028.258.031.374.002.065.003.13.003.197v11.552c0 .065 0 .13-.003.196-.003.115-.009.25-.032.375a.927.927 0 0 1-.5.693 1.002 1.002 0 0 1-.286.094 2.598 2.598 0 0 1-.373.032l-.2.003H1.906c-.066 0-.133-.002-.196-.003a2.61 2.61 0 0 1-.375-.032c-.109-.02-.2-.05-.288-.094a.918.918 0 0 1-.406-.407 1.006 1.006 0 0 1-.094-.288 2.531 2.531 0 0 1-.032-.373 9.588 9.588 0 0 1-.002-.197V6.224c0-.065 0-.131.002-.197.004-.114.01-.248.032-.375.02-.108.05-.199.094-.287a.925.925 0 0 1 .407-.406 1.03 1.03 0 0 1 .287-.094c.125-.022.26-.029.375-.032.065-.002.131-.002.196-.003zm4.71 3.7c-.3.016-.668.199-.88.456-.191.22-.36.58-.316.918.338.03.675-.169.888-.418.205-.258.345-.603.308-.955zm2.207.42v5.493h.852v-1.877h1.18c1.078 0 1.835-.739 1.835-1.812 0-1.07-.742-1.805-1.808-1.805zm.852.719h.982c.739 0 1.161.396 1.161 1.089 0 .692-.422 1.092-1.164 1.092h-.979zm-3.154.3c-.45.01-.83.28-1.05.28-.235 0-.593-.264-.981-.257a1.446 1.446 0 0 0-1.23.747c-.527.908-.139 2.255.374 2.995.249.366.549.769.944.754.373-.014.52-.242.973-.242.454 0 .586.242.98.235.41-.007.667-.366.915-.733.286-.417.403-.82.41-.841-.007-.008-.79-.308-.797-1.209-.008-.754.615-1.113.644-1.135-.352-.52-.9-.578-1.09-.593a1.123 1.123 0 0 0-.092-.002zm8.204.397c-.99 0-1.606.533-1.652 1.256h.777c.072-.358.369-.586.845-.586.502 0 .803.266.803.711v.309l-1.097.064c-.951.054-1.488.484-1.488 1.184 0 .72.548 1.207 1.332 1.207.526 0 1.032-.281 1.264-.727h.019v.659h.788v-2.76c0-.803-.62-1.317-1.591-1.317zm1.94.072l1.446 4.009c0 .003-.073.24-.073.247-.125.41-.33.571-.711.571-.069 0-.206 0-.267-.015v.666c.06.011.267.019.335.019.83 0 1.226-.312 1.568-1.283l1.5-4.214h-.868l-1.012 3.259h-.015l-1.013-3.26zm-1.167 2.189v.316c0 .521-.45.917-1.024.917-.442 0-.731-.228-.731-.579 0-.342.278-.56.769-.593z"/></svg>
-        </div>
         <!-- Pay Later -->
         <div class="pay-btn" id="nl-paylater" onclick="selNL('paylater')">
           <span style="font-size:9px;font-weight:700;color:#444;text-align:center;line-height:1.3">Later<br>betalen</span>
         </div>
-        <!-- SEPA -->
-        <div class="pay-btn" id="nl-sepa" onclick="selNL('sepa')">
-          <span style="font-size:9px;font-weight:700;color:#005a9e;text-align:center;line-height:1.3;letter-spacing:-.3px">SEPA</span>
-        </div>
       </div>
 
       <div id="nl-notice" style="display:none"></div>
+      <div id="nl-sepa-panel" style="display:none" class="card-panel">
+        <input type="text" class="inp-full" placeholder="Rekeninghouder" autocomplete="name" style="margin-bottom:10px">
+        <input type="text" class="inp-full" placeholder="IBAN" autocomplete="off" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()">
+      </div>
       <div id="nl-cpanel" style="display:none" class="card-panel">
         <div class="cn-inp"><input type="text" placeholder="Kaartnummer" autocomplete="cc-number" maxlength="19" oninput="this.value=this.value.replace(/[^0-9 ]/g,'')"><svg width="26" height="18" viewBox="0 0 28 20"><rect width="28" height="20" rx="3" fill="#e0e0e0"/><rect y="5" width="28" height="5" fill="#bbb"/><rect x="4" y="13" width="8" height="3" rx="1" fill="#999"/></svg></div>
         <div class="cr"><input class="mini" type="text" placeholder="MM / JJ" autocomplete="cc-exp" maxlength="7"><input class="mini" type="text" placeholder="CVC" autocomplete="cc-csc" maxlength="4"></div>
@@ -938,19 +945,24 @@ function selUK(m) {
 }
 
 // ── NL payment switcher ───────────────────────────────────────────
-const nlM = ['ideal','card','paypal','bancontact','apple','paylater','sepa'];
+const nlM = ['ideal','sepa','card','apple','paypal','bancontact','paylater'];
 function selNL(m) {
   nlActiveMethod = m;
   nlM.forEach(x => {
     document.getElementById('nl-'+x).className = 'pay-btn';
   });
   document.getElementById('nl-'+m).classList.add('sel-'+m);
-  const cpanel = document.getElementById('nl-cpanel');
-  const cta    = document.getElementById('nl-cta');
-  cpanel.style.display = 'none';
+  const cpanel    = document.getElementById('nl-cpanel');
+  const sepaPanel = document.getElementById('nl-sepa-panel');
+  const cta       = document.getElementById('nl-cta');
+  cpanel.style.display    = 'none';
+  sepaPanel.style.display = 'none';
   const fmt = '€' + nlTotal.toFixed(2).replace('.',',');
   if (m==='ideal') {
     cta.className='cta cta-ideal'; cta.innerHTML='🔒 Betaal met iDEAL · ' + fmt;
+  } else if (m==='sepa') {
+    sepaPanel.style.display='block';
+    cta.className='cta cta-pur'; cta.innerHTML='🔒 Betaal via SEPA · ' + fmt;
   } else if (m==='card') {
     cpanel.style.display='block';
     cta.className='cta cta-pur'; cta.innerHTML='🔒 Betaal ' + fmt;
@@ -962,8 +974,6 @@ function selNL(m) {
     cta.className='cta cta-apple'; cta.innerHTML=' Pay · ' + fmt;
   } else if (m==='paylater') {
     cta.className='cta cta-pur'; cta.innerHTML='🔒 Boek nu · Later betalen';
-  } else if (m==='sepa') {
-    cta.className='cta cta-pur'; cta.innerHTML='🔒 Betaal via SEPA · ' + fmt;
   }
 }
 </script>
